@@ -2,6 +2,7 @@ import type { PropsWithChildren } from "react";
 import "./FormLayout.scss";
 import { Progress } from "@/components/Progress";
 import { useFormStep } from "@/hooks/useFormStep";
+import { Toaster } from "@/components/Toaster";
 
 interface Props extends PropsWithChildren {
   title: string;
@@ -32,6 +33,7 @@ export function FormLayout({ children, title, editor, time }: Props) {
       <footer className="form-layout__footer">
         Powered by <strong>Assay</strong>
       </footer>
+      <Toaster />
     </div>
   );
 }

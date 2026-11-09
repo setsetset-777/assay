@@ -1,0 +1,10 @@
+@use "@/styles/utilities" as *;
+
+.button-icon {
+  color: var(--color-accent-300);
+  @include transition(color);
+
+  &:hover {
+    color: var(--color-accent-500);
+  }
+}

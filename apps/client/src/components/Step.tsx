@@ -11,6 +11,7 @@ import {
 import "./Step.scss";
 import { useFormStep } from "@/hooks/useFormStep";
 import { postSuccess } from "@/api";
+import { toast } from "@/components/Toaster";
 
 export function Step() {
   const {
@@ -33,7 +34,6 @@ export function Step() {
   const { title, i18n: setpI18n, fields } = step;
 
   const goTo = (n: number | string) => {
-    console.log("goTo", n);
     navigate({
       to: "/form/$formId/step/$stepId",
       params: { formId, stepId: `${n}` },
@@ -60,6 +60,10 @@ export function Step() {
     } catch (e) {
       console.error(e);
       // TODO Error feedback ot user
+      toast({
+        title: "An error occured. Please try again later",
+        type: "critical",
+      });
     }
   };
 

@@ -7,7 +7,7 @@
 
   padding: var(--space-12) var(--space-24);
   cursor: pointer;
-  box-shadow: var(--elevation-50);
+  box-shadow: var(--elevation-25);
   border-radius: var(--radius-8);
   transition-property: background-color, box-shadow, border-color;
   transition-timing-function: var(--ease-function-in);
@@ -37,7 +37,7 @@
   &:focus-visible {
     --surface-color: var(--surface-color-active);
 
-    box-shadow: var(--elevation-focus-50);
+    box-shadow: var(--elevation-focus-25);
     outline: var(--outline-focus);
   }
 }

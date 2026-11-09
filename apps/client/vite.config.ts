@@ -1,5 +1,6 @@
 import react from "@vitejs/plugin-react";
 import { tanstackRouter } from "@tanstack/router-plugin/vite";
+import svgr from "vite-plugin-svgr";
 import type { UserConfig } from "vite";
 import { fileURLToPath } from "node:url";
 
@@ -11,6 +12,7 @@ export default {
       autoCodeSplitting: true,
     }),
     react(),
+    svgr(),
   ],
   server: {
     host: true,

@@ -31,8 +31,9 @@
   --color-green-500: #69be63;
 
   /* accent (resolved) */
-  --color-accent-300: var(--color-gray-700);
-  --color-accent-500: var(--color-gray-900);
+  --color-accent-200: var(--color-gray-500);
+  --color-accent-300: var(--color-gray-600);
+  --color-accent-500: var(--color-gray-800);
 
   /* alpha */
   --color-gray-1000-a05: #00000005;
@@ -91,10 +92,12 @@
 
   /* === Elevation styles === */
   --elevation-00: var(--color-gray-1000-a05) 0 0 #{pxToRem(4)};
+  --elevation-25: var(--color-gray-1000-a50) 0 #{pxToRem(2)} #{pxToRem(6)};
   --elevation-50: var(--color-gray-1000-a50) 0 #{pxToRem(2)} #{pxToRem(12)};
+  --elevation-focus-25: var(--color-blue-500-a50) 0 #{pxToRem(2)} #{pxToRem(6)};
   --elevation-focus-50: var(--color-blue-500-a50) 0 #{pxToRem(2)} #{pxToRem(12)};
-  --elevation-critical-50: var(--color-red-500-a50) 0 #{pxToRem(2)}
-    #{pxToRem(12)};
+  --elevation-critical-25: var(--color-red-500-a50) 0 #{pxToRem(2)}
+    #{pxToRem(6)};
 
   /* === Semantic Colors === */
 
@@ -104,6 +107,7 @@
   --color-font-dimmed: var(--color-gray-600);
   --color-font-placeholder: var(--color-gray-400);
   --color-font-critical: var(--color-red-500);
+  --color-font-success: var(--color-green-500);
 
   --color-font-accent: var(--color-accent-500);
   --color-font-accent-dimmed: var(--color-accent-300);
@@ -116,6 +120,7 @@
   --color-surface-accent: var(--color-accent-500);
   --color-surface-accent-active: var(--color-accent-300);
   --color-surface-success: var(--color-green-500);
+  --color-surface-critical: var(--color-red-500);
 
   --color-border-dimmed: var(--color-gray-200);
   --color-border-critical: var(--color-red-300);
@@ -130,4 +135,5 @@
   --layout-gap: var(--space-24);
   --form-max-width: #{pxToRem(600)};
   --footer-padding-bottom: var(--space-24);
+  --icon-size-m: var(--space-24);
 }
