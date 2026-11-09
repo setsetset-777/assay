@@ -46,7 +46,7 @@ app.get("/api/form/:id", (req, res) => {
   }
 });
 
-app.post("/api/form/success", (req, res) => {
+app.post("/api/form/success", async (req, res) => {
   const { formId, data } = req.body ?? {};
 
   // TODO Validate data with schema
@@ -68,7 +68,7 @@ app.post("/api/form/success", (req, res) => {
       text: JSON.stringify(data),
     };
 
-    mail(params);
+    await mail(params);
 
     res.status(201).json({ ok: true });
   } catch (e) {
