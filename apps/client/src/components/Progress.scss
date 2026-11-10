@@ -8,6 +8,8 @@
   gap: pxToRem(1px);
   height: pxToRem(4px);
   max-width: pxToRem(320px);
+  border-radius: var(--radius-4);
+  overflow: hidden;
 
   &__step {
     height: 100%;
