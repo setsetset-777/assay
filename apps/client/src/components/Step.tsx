@@ -12,6 +12,7 @@ import "./Step.scss";
 import { useFormStep } from "@/hooks/useFormStep";
 import { postSuccess } from "@/api";
 import { toast } from "@/components/Toaster";
+import { useTranslation } from "react-i18next";
 
 export function Step() {
   const {
@@ -26,6 +27,7 @@ export function Step() {
   } = useFormStep();
 
   const navigate = useNavigate();
+  const { t } = useTranslation();
 
   const { trigger, handleSubmit } = useFormContext<FormValues>();
 
@@ -61,7 +63,7 @@ export function Step() {
       console.error(e);
       // TODO Error feedback ot user
       toast({
-        title: "An error occured. Please try again later",
+        title: t("errors.global"),
         type: "critical",
       });
     }
@@ -81,7 +83,7 @@ export function Step() {
     }
   };
 
-  const onSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
+  const onSubmit = (e: React.SyntheticEvent<HTMLFormElement>) => {
     e.preventDefault();
     return isLast ? handleSubmit(onSave, onInvalid)(e) : onNext();
   };
@@ -103,13 +105,14 @@ export function Step() {
               variant="secondary"
               onClick={() => previousStepId && goTo(previousStepId)}
             >
-              {setpI18n?.previous ?? "Précédent"}
+              {setpI18n?.previous ?? t("form.actions.previous")}
             </Button>
           )}
         </div>
         <div>
           <Button className="step__button" type="submit" variant="primary">
-            {setpI18n?.next ?? (isLast ? "Envoyer" : "Suivant")}
+            {setpI18n?.next ??
+              (isLast ? t("form.actions.send") : t("form.actions.next"))}
           </Button>
         </div>
       </div>
