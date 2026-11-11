@@ -74,6 +74,9 @@ export const stepSchema = z.object({
   fields: z.array(fieldSchema),
 });
 
+export const LOCALES = ["en", "fr"] as const;
+export type Locales = keyof typeof LOCALES;
+
 export type Step = z.infer<typeof stepSchema>;
 
 export const stepsSchema = z.array(stepSchema);
@@ -83,6 +86,10 @@ export type Steps = z.infer<typeof stepsSchema>;
 export const formSchema = z
   .object({
     id: z.string(),
+    locales: z.object({
+      supported: z.array(z.enum(LOCALES)),
+      fallback: z.literal(LOCALES),
+    }),
     title: z.string(),
     route: z.string(),
     editor: z.string().optional(),

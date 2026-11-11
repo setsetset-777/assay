@@ -3,7 +3,6 @@ import { createRoot } from "react-dom/client";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import "@/styles/index.scss";
 import App from "@/App.tsx";
-import "@/locales";
 
 const queryClient = new QueryClient();
 

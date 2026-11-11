@@ -5,6 +5,7 @@ import { formSchema, buildValuesSchema, type Form } from "@/schemas/form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { useMemo } from "react";
 import { FormLayout } from "@/components/layout/FormLayout";
+import { initI18n } from "@/i18n";
 
 export const Route = createFileRoute("/form/$formId")({
   beforeLoad: async ({ params: { formId } }): Promise<{ form: Form }> => {
@@ -14,11 +15,20 @@ export const Route = createFileRoute("/form/$formId")({
       throw notFound();
     }
 
+    const form = formSchema.parse({
+      ...(await res.json()),
+      route: formId,
+    });
+
+    const { locales } = form;
+
+    await initI18n({
+      supported: locales.supported,
+      fallback: locales.fallback,
+    });
+
     return {
-      form: formSchema.parse({
-        ...(await res.json()),
-        route: formId,
-      }),
+      form,
     };
   },
   loader: async ({ context }): Promise<Form> => {

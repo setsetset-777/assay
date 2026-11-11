@@ -1,12 +1,16 @@
 form:
   id: projet-de-site-web
+  locales:
+    supported:
+      - fr
+    fallback: fr
   title: Votre projet de site web
   editor: setetset
   time: 15 min
   steps:
     - title: Étude de bos besoins
       i18n:
-        next: Commencer
+        next: Commencer yo
       fields:
         - name: introduction
           type: textblock
