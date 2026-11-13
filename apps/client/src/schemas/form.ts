@@ -2,12 +2,11 @@ export const test = "test";
 
 import * as z from "zod";
 
-const errors = {
+export const errors = {
   required: "Required",
 };
 
 const textblockType = "textblock";
-const textblockValueSchema = undefined;
 
 const textblockSchema = z.object({
   name: z.string(),
@@ -15,10 +14,9 @@ const textblockSchema = z.object({
   value: z.string(),
 });
 
-export type textblock = z.infer<typeof textblockSchema>;
+export type Textblock = z.infer<typeof textblockSchema>;
 
 const textType = "text";
-const textValueSchema = z.string(errors.required).min(2);
 
 const textSchema = z.object({
   name: z.string(),
@@ -33,7 +31,6 @@ const textSchema = z.object({
 export type Text = z.infer<typeof textSchema>;
 
 const textareaType = "textarea";
-const textareaValueSchema = z.string().optional();
 
 const textareaSchema = z.object({
   name: z.string(),
@@ -48,10 +45,22 @@ const textareaSchema = z.object({
 export type Textarea = z.infer<typeof textareaSchema>;
 
 export const fieldValueSchemas = {
-  [textType]: textValueSchema,
-  [textareaType]: textareaValueSchema,
-  [textblockType]: textblockValueSchema,
-} satisfies Record<FieldType, z.ZodType | undefined>;
+  [textType]: (field: FieldOf<typeof textType>) => {
+    if (field.required === true) {
+      return z.string(errors.required).trim().min(1, errors.required);
+    }
+    return z.string().optional();
+  },
+  [textareaType]: (field: FieldOf<typeof textareaType>) => {
+    if (field.required === true) {
+      return z.string(errors.required).trim().min(1, errors.required);
+    }
+    return z.string().optional();
+  },
+  [textblockType]: () => undefined,
+} satisfies {
+  [T in FieldType]: (field: FieldOf<T>) => z.ZodType | undefined;
+};
 
 export const fieldSchema = z.discriminatedUnion("type", [
   textSchema,
@@ -75,7 +84,7 @@ export const stepSchema = z.object({
 });
 
 export const LOCALES = ["en", "fr"] as const;
-export type Locales = keyof typeof LOCALES;
+export type Locales = (typeof LOCALES)[number];
 
 export type Step = z.infer<typeof stepSchema>;
 
@@ -86,44 +95,20 @@ export type Steps = z.infer<typeof stepsSchema>;
 export const formSchema = z
   .object({
     id: z.string(),
-    locales: z.object({
-      supported: z.array(z.enum(LOCALES)),
-      fallback: z.literal(LOCALES),
-    }),
+    locales: z
+      .object({
+        supported: z.array(z.enum(LOCALES)).min(1),
+        fallback: z.literal(LOCALES),
+      })
+      .refine((l) => l.supported.includes(l.fallback), {
+        message: "Fallback must be one of supported",
+        path: ["fallback"],
+      }),
     title: z.string(),
     route: z.string(),
     editor: z.string().optional(),
     time: z.string().optional(),
-    steps: stepsSchema.superRefine((steps, ctx) => {
-      const seenFieldName = new Set<string>();
-      const seenStepId = new Set<string>();
-
-      steps.forEach(({ fields, id }, index) => {
-        if (id) {
-          if (seenStepId.has(id)) {
-            ctx.addIssue({
-              code: "custom",
-              message: `Duplicate step id: "${id}"`,
-              path: [index, "name"],
-            });
-          }
-
-          seenStepId.add(id);
-        }
-
-        fields.forEach(({ name }, index) => {
-          if (seenFieldName.has(name)) {
-            ctx.addIssue({
-              code: "custom",
-              message: `Duplicate name: "${name}"`,
-              path: [index, "name"],
-            });
-          }
-
-          seenFieldName.add(name);
-        });
-      });
-    }),
+    steps: stepsSchema,
   })
   .transform((form) => {
     return {
@@ -137,6 +122,36 @@ export const formSchema = z
         };
       }),
     };
+  })
+  .superRefine((form, ctx) => {
+    const seenFieldName = new Set<string>();
+    const seenStepId = new Set<string>();
+
+    form.steps.forEach(({ fields, id }, stepIndex) => {
+      if (id) {
+        if (seenStepId.has(id)) {
+          ctx.addIssue({
+            code: "custom",
+            message: `Duplicate step id: "${id}"`,
+            path: ["steps", stepIndex, "id"],
+          });
+        }
+
+        seenStepId.add(id);
+      }
+
+      fields.forEach(({ name }, fieldIndex) => {
+        if (seenFieldName.has(name)) {
+          ctx.addIssue({
+            code: "custom",
+            message: `Duplicate name: "${name}"`,
+            path: ["steps", stepIndex, "fields", fieldIndex, "name"],
+          });
+        }
+
+        seenFieldName.add(name);
+      });
+    });
   });
 
 export type Form = z.infer<typeof formSchema>;
@@ -148,11 +163,15 @@ export const buildValuesSchema = (form: Form) => {
   const shape: Partial<Record<FieldNames, z.ZodType>> = {};
 
   for (const step of form.steps) {
-    for (const { name, type } of step.fields) {
-      const valueSchema = fieldValueSchemas[type];
+    for (const field of step.fields) {
+      const build = fieldValueSchemas[field.type] as (
+        filed: Field,
+      ) => z.ZodType | undefined;
 
+      const valueSchema = build(field);
       if (!valueSchema) continue;
-      shape[name as string] = valueSchema;
+
+      shape[field.name as string] = valueSchema;
     }
   }
 
