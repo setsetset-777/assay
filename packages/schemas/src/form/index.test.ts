@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { buildValuesSchema, fieldSchema, formSchema, errors } from "./form";
+import { buildValuesSchema, fieldSchema, formSchema, errors } from ".";
 
 const rawForm = (overrides: Record<string, unknown> = {}) => ({
   id: "f1",

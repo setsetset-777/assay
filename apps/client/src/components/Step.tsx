@@ -1,5 +1,5 @@
 import { useNavigate } from "@tanstack/react-router";
-import { type FormValues, type Step } from "@/schemas/form";
+import type { Form as FormType } from "@app/schemas";
 import { FieldRenderer, Form } from "@/components/form";
 import { Button } from "@/components/Button";
 import {
@@ -30,7 +30,7 @@ export function Step() {
   const navigate = useNavigate();
   const { t, i18n } = useTranslation();
 
-  const { trigger, handleSubmit } = useFormContext<FormValues>();
+  const { trigger, handleSubmit } = useFormContext<FormType.Values>();
 
   const names = step.fields.map(({ name }) => name);
 
@@ -51,7 +51,7 @@ export function Step() {
     }
   };
 
-  const onSave: SubmitHandler<FormValues> = async (data) => {
+  const onSave: SubmitHandler<FormType.Values> = async (data) => {
     if (!isLast) return;
     // Submit
     try {
@@ -79,7 +79,7 @@ export function Step() {
     }
   };
 
-  const onInvalid: SubmitErrorHandler<FormValues> = (errors) => {
+  const onInvalid: SubmitErrorHandler<FormType.Values> = (errors) => {
     const errorIndex = steps.findIndex(({ fields }) =>
       fields.some(({ name }) => name in errors),
     );

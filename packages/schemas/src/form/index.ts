@@ -14,8 +14,6 @@ const textblockSchema = z.object({
   value: z.string(),
 });
 
-export type Textblock = z.infer<typeof textblockSchema>;
-
 const textType = "text";
 
 const textSchema = z.object({
@@ -27,8 +25,6 @@ const textSchema = z.object({
   description: z.string().optional(),
   defaultValue: z.string().optional(),
 });
-
-export type Text = z.infer<typeof textSchema>;
 
 const textareaType = "textarea";
 
@@ -42,16 +38,14 @@ const textareaSchema = z.object({
   defaultValue: z.string().optional(),
 });
 
-export type Textarea = z.infer<typeof textareaSchema>;
-
 export const fieldValueSchemas = {
-  [textType]: (field: FieldOf<typeof textType>) => {
+  [textType]: (field: Form.FieldOf<typeof textType>) => {
     if (field.required === true) {
       return z.string(errors.required).trim().min(1, errors.required);
     }
     return z.string().optional();
   },
-  [textareaType]: (field: FieldOf<typeof textareaType>) => {
+  [textareaType]: (field: Form.FieldOf<typeof textareaType>) => {
     if (field.required === true) {
       return z.string(errors.required).trim().min(1, errors.required);
     }
@@ -59,7 +53,7 @@ export const fieldValueSchemas = {
   },
   [textblockType]: () => undefined,
 } satisfies {
-  [T in FieldType]: (field: FieldOf<T>) => z.ZodType | undefined;
+  [T in Form.FieldType]: (field: Form.FieldOf<T>) => z.ZodType | undefined;
 };
 
 export const fieldSchema = z.discriminatedUnion("type", [
@@ -67,11 +61,6 @@ export const fieldSchema = z.discriminatedUnion("type", [
   textareaSchema,
   textblockSchema,
 ]);
-
-export type Field = z.infer<typeof fieldSchema>;
-export type FieldType = Field["type"];
-export type FieldNames = Field["name"];
-export type FieldOf<T extends FieldType> = Extract<Field, { type: T }>;
 
 const i18nSchema = (keys: string[]) =>
   z.partialRecord(z.literal(keys), z.string()).optional();
@@ -84,13 +73,8 @@ export const stepSchema = z.object({
 });
 
 export const LOCALES = ["en", "fr"] as const;
-export type Locales = (typeof LOCALES)[number];
-
-export type Step = z.infer<typeof stepSchema>;
 
 export const stepsSchema = z.array(stepSchema);
-
-export type Steps = z.infer<typeof stepsSchema>;
 
 export const formSchema = z
   .object({
@@ -154,18 +138,13 @@ export const formSchema = z
     });
   });
 
-export type Form = z.infer<typeof formSchema>;
-
-export type FieldValue = z.infer<(typeof fieldValueSchemas)[FieldType]>;
-export type FormValues = Record<FieldNames, FieldValue | undefined>;
-
-export const buildValuesSchema = (form: Form) => {
-  const shape: Partial<Record<FieldNames, z.ZodType>> = {};
+export const buildValuesSchema = (form: Form.Form) => {
+  const shape: Partial<Record<Form.FieldNames, z.ZodType>> = {};
 
   for (const step of form.steps) {
     for (const field of step.fields) {
       const build = fieldValueSchemas[field.type] as (
-        filed: Field,
+        filed: Form.Field,
       ) => z.ZodType | undefined;
 
       const valueSchema = build(field);
@@ -177,3 +156,19 @@ export const buildValuesSchema = (form: Form) => {
 
   return z.object(shape);
 };
+
+export namespace Form {
+  export type FieldValue = z.infer<(typeof fieldValueSchemas)[FieldType]>;
+  export type Values = Record<FieldNames, FieldValue | undefined>;
+  export type Form = z.infer<typeof formSchema>;
+  export type Field = z.infer<typeof fieldSchema>;
+  export type FieldType = Field["type"];
+  export type FieldNames = Field["name"];
+  export type FieldOf<T extends FieldType> = Extract<Field, { type: T }>;
+  export type Textblock = z.infer<typeof textblockSchema>;
+  export type Text = z.infer<typeof textSchema>;
+  export type Textarea = z.infer<typeof textareaSchema>;
+  export type Locales = (typeof LOCALES)[number];
+  export type Step = z.infer<typeof stepSchema>;
+  export type Steps = z.infer<typeof stepsSchema>;
+}

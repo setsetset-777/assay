@@ -1,12 +1,12 @@
 import { type ComponentType } from "react";
-import { type Field, type FieldType, type FieldOf } from "@/schemas/form";
+import type { Form } from "@app/schemas";
 import { TextField, Textarea } from "./TextField";
 import { useController, type FieldValues } from "react-hook-form";
 import { TextBlock } from "./TextBlock";
 
 export { Form } from "./Form";
 
-const RhfTextField = (props: FieldOf<"text">) => {
+const RhfTextField = (props: Form.FieldOf<"text">) => {
   const {
     field: { value, onChange, onBlur, ref },
     fieldState: { invalid, error },
@@ -24,7 +24,7 @@ const RhfTextField = (props: FieldOf<"text">) => {
   );
 };
 
-const RhfTextarea = (props: FieldOf<"textarea">) => {
+const RhfTextarea = (props: Form.FieldOf<"textarea">) => {
   const {
     field: { value, onChange, onBlur, ref },
     fieldState: { invalid, error },
@@ -43,14 +43,14 @@ const RhfTextarea = (props: FieldOf<"textarea">) => {
 };
 
 const fieldComponents: Partial<{
-  [T in FieldType]: ComponentType<FieldOf<T>>;
+  [T in Form.FieldType]: ComponentType<Form.FieldOf<T>>;
 }> = {
   text: RhfTextField,
   textarea: RhfTextarea,
   textblock: TextBlock,
 };
 
-export function FieldRenderer(props: Field) {
-  const Comp = fieldComponents[props.type] as ComponentType<Field>;
+export function FieldRenderer(props: Form.Field) {
+  const Comp = fieldComponents[props.type] as ComponentType<Form.Field>;
   return <Comp {...props} />;
 }

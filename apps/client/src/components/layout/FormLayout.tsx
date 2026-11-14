@@ -2,7 +2,6 @@ import type { PropsWithChildren } from "react";
 import "./FormLayout.scss";
 import { Progress } from "@/components/Progress";
 import { useFormStep } from "@/hooks/useFormStep";
-import clsx from "clsx";
 import { useMatch } from "@tanstack/react-router";
 
 interface Props extends PropsWithChildren {

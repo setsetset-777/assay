@@ -1,14 +1,14 @@
 import { createFileRoute, notFound, Outlet } from "@tanstack/react-router";
 import { fetchForm } from "@/api";
 import { FormProvider, useForm } from "react-hook-form";
-import { formSchema, buildValuesSchema, type Form } from "@/schemas/form";
+import { formSchema, buildValuesSchema, type Form } from "@app/schemas";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { useMemo } from "react";
 import { FormLayout } from "@/components/layout/FormLayout";
 import { initI18n } from "@/i18n";
 
 export const Route = createFileRoute("/form/$formId")({
-  beforeLoad: async ({ params: { formId } }): Promise<{ form: Form }> => {
+  beforeLoad: async ({ params: { formId } }): Promise<{ form: Form.Form }> => {
     const res = await fetchForm(formId);
 
     if (!res.ok) {
@@ -31,7 +31,7 @@ export const Route = createFileRoute("/form/$formId")({
       form,
     };
   },
-  loader: async ({ context }): Promise<Form> => {
+  loader: async ({ context }): Promise<Form.Form> => {
     return context.form;
   },
   component: PageComponent,

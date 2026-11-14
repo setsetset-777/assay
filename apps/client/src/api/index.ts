@@ -1,4 +1,4 @@
-import type { FormValues } from "@/schemas/form";
+import type { Form } from "@app/schemas";
 
 export function fetchAPI(path: string) {
   return fetch(`/api/${path}`);
@@ -10,7 +10,7 @@ export function fetchForm(formId: string) {
 
 interface SubmitBody {
   formId: string;
-  data: FormValues;
+  data: Form.Values;
 }
 
 export function postSubmit({ data, formId }: SubmitBody) {

@@ -29,7 +29,7 @@ describe("initI18n", () => {
     const i18n = await setup({ supported: ["fr", "en"], fallback: "fr" });
 
     expect(i18n.resolvedLanguage).toBe("fr");
-    expect(i18n.t("hello")).toBe("Bonjour");
+    expect(i18n.t("hello" as never)).toBe("Bonjour");
   });
 
   it("matches a regional variant to its base language", async () => {
@@ -37,7 +37,7 @@ describe("initI18n", () => {
     const i18n = await setup({ supported: ["fr", "en"], fallback: "en" });
 
     expect(i18n.resolvedLanguage).toBe("fr");
-    expect(i18n.t("hello")).toBe("Bonjour");
+    expect(i18n.t("hello" as never)).toBe("Bonjour");
   });
 
   it("fallbaks when the browser language is not supported by the app", async () => {
@@ -45,7 +45,7 @@ describe("initI18n", () => {
     const i18n = await setup({ supported: ["fr", "en"], fallback: "fr" });
 
     expect(i18n.resolvedLanguage).toBe("fr");
-    expect(i18n.t("hello")).toBe("Bonjour");
+    expect(i18n.t("hello" as never)).toBe("Bonjour");
   });
 
   it("fallbaks when the browser language is not supported by the form", async () => {
@@ -53,7 +53,7 @@ describe("initI18n", () => {
     const i18n = await setup({ supported: ["fr", "en"], fallback: "fr" });
 
     expect(i18n.resolvedLanguage).toBe("fr");
-    expect(i18n.t("hello")).toBe("Bonjour");
+    expect(i18n.t("hello" as never)).toBe("Bonjour");
   });
 
   it("respects a different callback for each form config", async () => {

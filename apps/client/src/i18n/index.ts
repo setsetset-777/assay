@@ -29,4 +29,4 @@ export const initI18n = async ({
   return instance;
 };
 
-export const resolveI18nT = (key: string, defaultKey: string) => {};
+// export const resolveI18nT = (key: string, defaultKey: string) => {};
