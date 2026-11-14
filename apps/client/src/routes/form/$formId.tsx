@@ -4,7 +4,7 @@ import { FormProvider, useForm } from "react-hook-form";
 import { formSchema, buildValuesSchema, type Form } from "@app/schemas";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { useMemo } from "react";
-import { FormLayout } from "@/components/layout/FormLayout";
+import { FormLayout } from "@/layouts/FormLayout";
 import { initI18n } from "@/i18n";
 
 export const Route = createFileRoute("/form/$formId")({

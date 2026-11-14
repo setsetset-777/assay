@@ -1,6 +1,6 @@
 import { useTranslation } from "react-i18next";
 import SuccessSvg from "@/assets/svgs/icons/success.svg?react";
-import { TextBlock } from "./form/TextBlock";
+import { TextBlock } from "@/components/form/TextBlock";
 import "./Step.scss";
 
 export function Success() {
