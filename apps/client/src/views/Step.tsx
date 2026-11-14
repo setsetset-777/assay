@@ -1,20 +1,19 @@
 import { useNavigate } from "@tanstack/react-router";
-import type { Form as FormType } from "@app/schemas";
-import { FieldRenderer, Form } from "@/components/form";
-import { Button } from "@/components/Button";
 import {
   useFormContext,
   type SubmitErrorHandler,
   type SubmitHandler,
 } from "react-hook-form";
-
-import "./Step.scss";
+import type { Form as FormType } from "@app/schemas";
+import { FieldRenderer, Form } from "@/components/form";
+import { Button } from "@/components/Button";
 import { useFormStep } from "@/hooks/useFormStep";
 import { postSubmit } from "@/api";
 import { useTranslation } from "react-i18next";
 import fr from "@/i18n/locales/fr";
 import { toast } from "@/components/Toaster";
 
+import "./Step.scss";
 export function Step() {
   const {
     steps,
@@ -27,9 +26,9 @@ export function Step() {
     isFirst,
   } = useFormStep();
 
-  const navigate = useNavigate();
   const { t, i18n } = useTranslation();
 
+  const navigate = useNavigate();
   const { trigger, handleSubmit } = useFormContext<FormType.Values>();
 
   const names = step.fields.map(({ name }) => name);

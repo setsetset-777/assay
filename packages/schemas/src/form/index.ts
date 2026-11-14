@@ -73,6 +73,9 @@ export const formSchema = z
     route: z.string(),
     editor: z.string().optional(),
     time: z.string().optional(),
+    success: z.object({
+      i18n: i18nSchema(["body"]),
+    }),
     steps: stepsSchema,
   })
   .transform((form) => {

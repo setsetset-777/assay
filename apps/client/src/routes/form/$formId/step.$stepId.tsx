@@ -1,5 +1,6 @@
 import { createFileRoute, notFound } from "@tanstack/react-router";
-import { Step } from "@/components/Step";
+import { Step } from "@/views/Step";
+import { StepSuccess } from "@/views/StepSuccess";
 import { resolveStepIndex } from "@/lib/form/step";
 
 export const Route = createFileRoute("/form/$formId/step/$stepId")({
@@ -7,13 +8,19 @@ export const Route = createFileRoute("/form/$formId/step/$stepId")({
     const { steps } = context.form;
     const { stepId } = params;
 
+    const isSuccess = stepId === "success";
+
     const index = resolveStepIndex({
-      isSuccess: false,
+      isSuccess,
       steps,
       stepId,
     });
 
     if (index < 0) throw notFound();
+
+    return {
+      isSuccess,
+    };
   },
   component: StepComponent,
   notFoundComponent: () => {
@@ -22,5 +29,11 @@ export const Route = createFileRoute("/form/$formId/step/$stepId")({
 });
 
 function StepComponent() {
+  const { isSuccess } = Route.useLoaderData();
+
+  if (isSuccess) {
+    return <StepSuccess />;
+  }
+
   return <Step />;
 }

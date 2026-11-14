@@ -2,7 +2,6 @@ import type { PropsWithChildren } from "react";
 import "./FormLayout.scss";
 import { Progress } from "@/components/Progress";
 import { useFormStep } from "@/hooks/useFormStep";
-import { useMatch } from "@tanstack/react-router";
 
 interface Props extends PropsWithChildren {
   title: string;
@@ -11,12 +10,7 @@ interface Props extends PropsWithChildren {
 }
 
 export function FormLayout({ children, title, editor, time }: Props) {
-  const { steps, stepIndex } = useFormStep();
-  const successMatch = useMatch({
-    from: "/form/$formId/step/success",
-    shouldThrow: false,
-  });
-  const isSuccess = successMatch !== undefined;
+  const { steps, stepIndex, isSuccess } = useFormStep();
 
   const progressSteps = steps.map(({ title, href }) => ({ title, href }));
 

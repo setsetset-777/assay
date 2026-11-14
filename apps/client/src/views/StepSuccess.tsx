@@ -3,7 +3,7 @@ import SuccessSvg from "@/assets/svgs/icons/success.svg?react";
 import { TextBlock } from "@/components/form/TextBlock";
 import "./Step.scss";
 
-export function Success() {
+export function StepSuccess() {
   const { t } = useTranslation();
 
   return (

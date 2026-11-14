@@ -7,6 +7,10 @@ form:
   title: Votre projet de site web
   editor: setetset
   time: 15 min
+  success:
+    i18n:
+      body: |
+        ## This is a custom markdown for success message
   steps:
     - title: Étude de bos besoins
       i18n:

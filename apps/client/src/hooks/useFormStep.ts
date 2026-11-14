@@ -1,4 +1,4 @@
-import { getRouteApi, useMatches, useParams } from "@tanstack/react-router";
+import { getRouteApi, useParams } from "@tanstack/react-router";
 import { deriveFromStepId } from "@/lib/form/step";
 
 const formRoute = getRouteApi("/form/$formId");
@@ -6,12 +6,7 @@ const formRoute = getRouteApi("/form/$formId");
 export function useFormStep() {
   const { formId, stepId } = useParams({ strict: false });
   const { steps } = formRoute.useLoaderData();
-  const isSuccess = useMatches({
-    select: (matches) =>
-      matches.some((match) => {
-        return match.staticData.isSuccess === true;
-      }),
-  });
+  const isSuccess = stepId === "success";
 
   if (!formId) {
     throw Error("No form id found");
