@@ -1,42 +1,23 @@
-export const test = "test";
-
 import * as z from "zod";
+import {
+  type as textType,
+  schema as textSchema,
+  type Text as TextType,
+} from "./fields/text";
+import {
+  type as textareaType,
+  schema as textareaSchema,
+  type Textarea as TextareaType,
+} from "./fields/textarea";
+import {
+  type as textblockType,
+  schema as textblockSchema,
+  type Textblock as TextblockType,
+} from "./fields/textblock";
 
 export const errors = {
   required: "Required",
 };
-
-const textblockType = "textblock";
-
-const textblockSchema = z.object({
-  name: z.string(),
-  type: z.literal(textblockType),
-  value: z.string(),
-});
-
-const textType = "text";
-
-const textSchema = z.object({
-  name: z.string(),
-  type: z.literal(textType),
-  label: z.string().optional(),
-  required: z.boolean().optional(),
-  placeholder: z.string().optional(),
-  description: z.string().optional(),
-  defaultValue: z.string().optional(),
-});
-
-const textareaType = "textarea";
-
-const textareaSchema = z.object({
-  name: z.string(),
-  type: z.literal(textareaType),
-  label: z.string().optional(),
-  required: z.boolean().optional(),
-  placeholder: z.string().optional(),
-  description: z.string().optional(),
-  defaultValue: z.string().optional(),
-});
 
 export const fieldValueSchemas = {
   [textType]: (field: Form.FieldOf<typeof textType>) => {
@@ -165,9 +146,9 @@ export namespace Form {
   export type FieldType = Field["type"];
   export type FieldNames = Field["name"];
   export type FieldOf<T extends FieldType> = Extract<Field, { type: T }>;
-  export type Textblock = z.infer<typeof textblockSchema>;
-  export type Text = z.infer<typeof textSchema>;
-  export type Textarea = z.infer<typeof textareaSchema>;
+  export type Text = TextType;
+  export type Textarea = TextareaType;
+  export type Textblock = TextblockType;
   export type Locales = (typeof LOCALES)[number];
   export type Step = z.infer<typeof stepSchema>;
   export type Steps = z.infer<typeof stepsSchema>;
