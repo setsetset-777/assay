@@ -8,13 +8,13 @@ export function fetchForm(formId: string) {
   return fetchAPI(`form/${formId}`);
 }
 
-interface SuccessBody {
+interface SubmitBody {
   formId: string;
   data: FormValues;
 }
 
-export function postSuccess({ data, formId }: SuccessBody) {
-  return fetch("/api/form/success", {
+export function postSubmit({ data, formId }: SubmitBody) {
+  return fetch("/api/form/submit", {
     method: "post",
     headers: {
       Accept: "application/json",

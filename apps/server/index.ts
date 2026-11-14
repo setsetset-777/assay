@@ -46,7 +46,7 @@ app.get("/api/form/:id", (req, res) => {
   }
 });
 
-app.post("/api/form/success", async (req, res) => {
+app.post("/api/form/submit", async (req, res) => {
   const { formId, data } = req.body ?? {};
 
   // TODO Validate data with schema
@@ -73,7 +73,9 @@ app.post("/api/form/success", async (req, res) => {
     res.status(201).json({ ok: true });
   } catch (e) {
     console.error(e);
-    throw new HttpError(502, "Could not send message, please try again later");
+    throw new HttpError(502, "Could not send message, please try again later", {
+      code: "not_sent",
+    });
   }
 });
 

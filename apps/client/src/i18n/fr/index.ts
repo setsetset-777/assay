@@ -1,9 +1,11 @@
 export default {
   translation: {
-    errors: {
-      global: "An error occured. Please try again later",
-    },
     form: {
+      errors: {
+        global: "Une erreur est survenue. Merci de réessayer plus tard.",
+        not_sent:
+          "Votre message n'a pas pu ètre envoyé. Merci de réessayer plus tard.",
+      },
       actions: {
         send: "Envoyer",
         next: "Suivant",

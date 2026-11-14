@@ -43,10 +43,10 @@ form:
         - name: name2
           type: text
           label: Name 2
-          required: false
+          required: true
           placeholder: Enter client name
         - name: description2
           label: Description 2
           type: textarea
-          required: true
+          required: false
           placeholder: Enter client description

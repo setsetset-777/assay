@@ -10,7 +10,7 @@ import {
 
 import "./Step.scss";
 import { useFormStep } from "@/hooks/useFormStep";
-import { postSuccess } from "@/api";
+import { postSubmit } from "@/api";
 import { toast } from "@/components/Toaster";
 import { useTranslation } from "react-i18next";
 
@@ -27,7 +27,7 @@ export function Step() {
   } = useFormStep();
 
   const navigate = useNavigate();
-  const { t } = useTranslation();
+  const { t, i18n } = useTranslation();
 
   const { trigger, handleSubmit } = useFormContext<FormValues>();
 
@@ -52,18 +52,27 @@ export function Step() {
 
   const onSave: SubmitHandler<FormValues> = async (data) => {
     if (!isLast) return;
-    // Success
+    // Submit
     try {
-      await postSuccess({
+      const response = await postSubmit({
         formId,
         data,
       });
+      const result = await response.json();
+
+      if (!result.ok) {
+        throw new Error(result.details.code);
+      }
+
       goTo("success");
     } catch (e) {
-      console.error(e);
-      // TODO Error feedback ot user
+      const error = e as Error;
+      console.log(error.message);
+
       toast({
-        title: t("errors.global"),
+        title: i18n.exists(`form.errors.${error.message}`)
+          ? t(`form.errors.${error.message}`)
+          : t("form.errors.global"),
         type: "critical",
       });
     }
