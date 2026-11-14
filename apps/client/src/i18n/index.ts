@@ -1,7 +1,7 @@
 import i18n, { type Resource } from "i18next";
 import { initReactI18next } from "react-i18next";
 import LanguageDetector from "i18next-browser-languagedetector";
-import fr from "./fr";
+import fr from "./locales/fr";
 
 const appResources = { fr };
 
@@ -28,3 +28,5 @@ export const initI18n = async ({
     });
   return instance;
 };
+
+export const resolveI18nT = (key: string, defaultKey: string) => {};

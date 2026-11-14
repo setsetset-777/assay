@@ -11,6 +11,14 @@ export default {
         next: "Suivant",
         previous: "Précédent",
       },
+      success: {
+        body: `
+# C'est terminé !
+
+Merci pour votre participation. Vous pouvez quitter cette fenêtre.
+        `,
+        action: "Fermer",
+      },
     },
   },
 };

@@ -1,5 +1,7 @@
+import { Fragment } from "react";
 import { RouterProvider } from "@tanstack/react-router";
-import { router } from "./router";
+import { router } from "@/router";
+import { Toaster } from "@/components/Toaster";
 
 // Register the router instance for type safety
 declare module "@tanstack/react-router" {
@@ -9,7 +11,12 @@ declare module "@tanstack/react-router" {
 }
 
 function App() {
-  return <RouterProvider router={router} />;
+  return (
+    <Fragment>
+      <RouterProvider router={router} />
+      <Toaster />
+    </Fragment>
+  );
 }
 
 export default App;

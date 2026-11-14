@@ -43,4 +43,8 @@
       outline: var(--outline-focus);
     }
   }
+
+  &--success {
+    --surface-color: var(--color-surface-success);
+  }
 }

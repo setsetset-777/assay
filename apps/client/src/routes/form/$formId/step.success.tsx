@@ -1,4 +1,5 @@
 import { createFileRoute } from "@tanstack/react-router";
+import { Success } from "@/components/Success";
 import type { Form as FormType } from "@/schemas/form";
 
 export const Route = createFileRoute("/form/$formId/step/success")({
@@ -21,5 +22,5 @@ export const Route = createFileRoute("/form/$formId/step/success")({
 });
 
 function RouteComponent() {
-  return <div>Hello "/form/$formId/step/success"!</div>;
+  return <Success />;
 }

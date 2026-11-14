@@ -11,8 +11,9 @@ import {
 import "./Step.scss";
 import { useFormStep } from "@/hooks/useFormStep";
 import { postSubmit } from "@/api";
-import { toast } from "@/components/Toaster";
 import { useTranslation } from "react-i18next";
+import fr from "@/i18n/locales/fr";
+import { toast } from "@/components/Toaster";
 
 export function Step() {
   const {
@@ -67,11 +68,11 @@ export function Step() {
       goTo("success");
     } catch (e) {
       const error = e as Error;
-      console.log(error.message);
+      const message = error.message as keyof typeof fr.translation.form.errors;
 
       toast({
-        title: i18n.exists(`form.errors.${error.message}`)
-          ? t(`form.errors.${error.message}`)
+        title: i18n.exists(`form.errors.${message}`)
+          ? t(`form.errors.${message}`)
           : t("form.errors.global"),
         type: "critical",
       });
