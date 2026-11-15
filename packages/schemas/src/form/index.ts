@@ -70,7 +70,6 @@ export const formSchema = z
         path: ["fallback"],
       }),
     title: z.string(),
-    route: z.string(),
     editor: z.string().optional(),
     time: z.string().optional(),
     success: z.object({
@@ -86,7 +85,7 @@ export const formSchema = z
         return {
           ...step,
           id: stepId,
-          href: `/form/${form.route}/step/${stepId}`,
+          href: `/form/${form.id}/step/${stepId}`,
         };
       }),
     };

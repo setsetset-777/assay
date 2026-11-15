@@ -25,7 +25,9 @@ export function toast(toast: Omit<ToastProps, "id">) {
         type={toast.type}
       />
     ),
-    { duration: 5000 },
+    {
+      duration: toast.type === "critical" ? 10_000 : 4000,
+    },
   );
 }
 

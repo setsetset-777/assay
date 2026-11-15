@@ -14,6 +14,7 @@ import fr from "@/i18n/locales/fr";
 import { toast } from "@/components/Toaster";
 
 import "./Step.scss";
+
 export function Step() {
   const {
     steps,
@@ -67,11 +68,13 @@ export function Step() {
       goTo("success");
     } catch (e) {
       const error = e as Error;
-      const message = error.message as keyof typeof fr.translation.form.errors;
+      const code = error.message as keyof typeof fr.translation.form.errors;
+
+      console.log("error", error);
 
       toast({
-        title: i18n.exists(`form.errors.${message}`)
-          ? t(`form.errors.${message}`)
+        title: i18n.exists(`form.errors.${code}`)
+          ? t(`form.errors.${code}`)
           : t("form.errors.global"),
         type: "critical",
       });

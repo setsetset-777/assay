@@ -2,8 +2,8 @@
   "compilerOptions": {
     "esModuleInterop": true,
     "allowSyntheticDefaultImports": true,
-    "moduleResolution": "NodeNext",
-    "module": "NodeNext",
+    "moduleResolution": "Bundler",
+    "module": "EsNext",
     "strict": true,
     "skipLibCheck": true,
     "outDir": "dist",

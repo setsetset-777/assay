@@ -2,7 +2,6 @@ import { createFileRoute, notFound, Outlet } from "@tanstack/react-router";
 import { fetchForm } from "@/api";
 import { FormProvider, useForm } from "react-hook-form";
 import { formSchema, buildValuesSchema, type Form } from "@app/schemas";
-import { zodResolver } from "@hookform/resolvers/zod";
 import { useMemo } from "react";
 import { FormLayout } from "@/layouts/FormLayout";
 import { initI18n } from "@/i18n";
@@ -46,7 +45,7 @@ function PageComponent() {
   const schema = useMemo(() => buildValuesSchema(form), [form]);
 
   const methods = useForm({
-    resolver: zodResolver(schema),
+    // resolver: zodResolver(schema),
   });
 
   const { title, editor, time } = form;

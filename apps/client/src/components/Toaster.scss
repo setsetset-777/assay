@@ -13,6 +13,8 @@
   padding: var(--space-16);
   align-items: start;
   max-width: var(--max-width);
+  width: 100vw;
+  flex-grow: 1;
 
   &__body {
     display: flex;
@@ -36,6 +38,7 @@
 
   &__icon {
     width: var(--icon-size-m);
+    flex-shrink: 0;
 
     #{$toast}--critical & {
       color: var(--color-font-critical);

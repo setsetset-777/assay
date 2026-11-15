@@ -49,8 +49,6 @@ export function deriveFromStepId<T extends StepLike[]>({
   const previousStep = steps[stepIndex - 1];
   const previousStepId = previousStep && previousStep.id;
 
-  console.log(stepIndex, step, isSuccess);
-
   return {
     stepIndex,
     step,

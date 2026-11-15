@@ -1,26 +1,14 @@
 import express, { type ErrorRequestHandler } from "express";
-import fs from "fs";
-import yaml from "yaml";
 import path from "path";
 import url from "url";
 import { HttpError } from "./lib/HttpError.js";
 import { mail } from "./lib/mail.js";
+import { validateFormData } from "./lib/validator";
+import { loadFormConfig } from "./lib/formConfig.js";
 
-const port = process.env.SERVER_PORT ?? 3000;
 const __filename = url.fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
-const dataDir =
-  process.env.NODE_ENV === "production" ? "../data" : "../../data";
-
-interface Form {
-  id: string;
-  ttile: string;
-  route: string;
-}
-
-interface FormData {
-  form: Form;
-}
+const port = process.env.SERVER_PORT ?? 3000;
 
 const app = express();
 
@@ -29,30 +17,27 @@ app.use(express.json());
 /**
  * API
  */
-app.get("/api/form/:id", (req, res) => {
+app.get("/api/form/:id", async (req, res) => {
   try {
-    const filePath = path.resolve(
-      __dirname,
-      dataDir,
-      "forms",
-      `${req.params.id}.yml`,
-    );
-
-    const fileData = fs.readFileSync(filePath, "utf8");
-    const fileYaml = yaml.parse(fileData) as FormData;
-    res.json(fileYaml.form);
-  } catch (err) {
+    const config = await loadFormConfig(req.params.id);
+    res.json(config);
+  } catch (e) {
+    console.error(e);
     res.status(404).send("Not found");
   }
 });
 
 app.post("/api/form/submit", async (req, res) => {
-  const { formId, data } = req.body ?? {};
+  const { data, formId } = req.body ?? {};
 
-  // TODO Validate data with schema
-  // if (!schema(data)) {
-  //   throw new HttpError(400, "Missing fields");
-  // }
+  const validator = await validateFormData(formId);
+  const result = validator?.safeParse(data);
+
+  if (!result?.success) {
+    throw new HttpError(400, "Missing fields", {
+      code: "invalid_form",
+    });
+  }
 
   try {
     // TODO send email

@@ -69,7 +69,7 @@ describe("formSchema: locales", () => {
       rawForm({ locales: { supported: ["en"], fallback: "fr" } }),
     );
     expect(result.success).toBe(false);
-    expect(result.error?.issues[0].path).toEqual(["locales", "fallback"]);
+    expect(result.error?.issues[0]?.path).toEqual(["locales", "fallback"]);
   });
 
   it("rejects an empty `supported` list", () => {
@@ -122,7 +122,7 @@ describe("formSchema: uniqueness", () => {
 
     expect(result.success).toBe(false);
 
-    expect(result.error?.issues[0].path).toEqual([
+    expect(result.error?.issues[0]?.path).toEqual([
       "steps",
       0,
       "fields",
@@ -142,9 +142,9 @@ describe("formSchema: uniqueness", () => {
     );
 
     expect(result.success).toBe(false);
-    expect(result.error?.issues[0].message).toContain('Duplicate name: "a"');
+    expect(result.error?.issues[0]?.message).toContain('Duplicate name: "a"');
 
-    expect(result.error?.issues[0].path).toEqual([
+    expect(result.error?.issues[0]?.path).toEqual([
       "steps",
       1,
       "fields",
@@ -164,11 +164,11 @@ describe("formSchema: uniqueness", () => {
     );
 
     expect(result.success).toBe(false);
-    expect(result.error?.issues[0].message).toContain(
+    expect(result.error?.issues[0]?.message).toContain(
       'Duplicate step id: "intro"',
     );
 
-    expect(result.error?.issues[0].path).toEqual(["steps", 1, "id"]);
+    expect(result.error?.issues[0]?.path).toEqual(["steps", 1, "id"]);
   });
 
   it("accepts the same field name in different forms (no shared state between parses)", () => {
@@ -193,12 +193,12 @@ describe("formSchema: transform", () => {
     const form = parsedForm({
       steps: [{ title: "S1", id: "intro", fields: [] }],
     });
-    expect(form.steps[0].id).toBe("intro");
+    expect(form.steps[0]?.id).toBe("intro");
   });
 
-  it("builds an href from the route and the step id", () => {
+  it("builds an href from the id and the step id", () => {
     const form = parsedForm({
-      route: "contact",
+      id: "contact",
       steps: [
         { title: "S1", id: "intro", fields: [] },
         { title: "S2", fields: [] },
@@ -261,8 +261,8 @@ describe("buildValuesSchema", () => {
       it("uses the required error message for empty and missing values", () => {
         const missing = build(true).safeParse({});
         const empty = build(true).safeParse({ a: "" });
-        expect(missing.error?.issues[0].message).toBe(errors.required);
-        expect(empty.error?.issues[0].message).toBe(errors.required);
+        expect(missing.error?.issues[0]?.message).toBe(errors.required);
+        expect(empty.error?.issues[0]?.message).toBe(errors.required);
       });
 
       it.each([undefined, false])("%s accepts missing and empty", (flag) => {
@@ -305,8 +305,8 @@ describe("buildValuesSchema", () => {
       it("uses the required error message for empty and missing values", () => {
         const missing = build(true).safeParse({});
         const empty = build(true).safeParse({ a: "" });
-        expect(missing.error?.issues[0].message).toBe(errors.required);
-        expect(empty.error?.issues[0].message).toBe(errors.required);
+        expect(missing.error?.issues[0]?.message).toBe(errors.required);
+        expect(empty.error?.issues[0]?.message).toBe(errors.required);
       });
 
       it.each([undefined, false])("%s accepts missing and empty", (flag) => {
