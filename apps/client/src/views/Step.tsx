@@ -8,12 +8,12 @@ import type { Form as FormType } from "@app/schemas";
 import { FieldRenderer, Form } from "@/components/form";
 import { Button } from "@/components/Button";
 import { useFormStep } from "@/hooks/useFormStep";
-import { postSubmit } from "@/api";
 import { useTranslation } from "react-i18next";
 import fr from "@/i18n/locales/fr";
 import { toast } from "@/components/Toaster";
 
 import "./Step.scss";
+import { submit } from "@/lib/form/submission";
 
 export function Step() {
   const {
@@ -26,9 +26,7 @@ export function Step() {
     isLast,
     isFirst,
   } = useFormStep();
-
   const { t, i18n } = useTranslation();
-
   const navigate = useNavigate();
   const { trigger, handleSubmit } = useFormContext<FormType.Values>();
 
@@ -55,22 +53,12 @@ export function Step() {
     if (!isLast) return;
     // Submit
     try {
-      const response = await postSubmit({
-        formId,
-        data,
-      });
-      const result = await response.json();
-
-      if (!result.ok) {
-        throw new Error(result.details.code);
-      }
+      await submit(formId, data);
 
       goTo("success");
     } catch (e) {
       const error = e as Error;
       const code = error.message as keyof typeof fr.translation.form.errors;
-
-      console.log("error", error);
 
       toast({
         title: i18n.exists(`form.errors.${code}`)

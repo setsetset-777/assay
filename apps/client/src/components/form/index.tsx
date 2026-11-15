@@ -3,6 +3,7 @@ import type { Form } from "@app/schemas";
 import { TextField, Textarea } from "./TextField";
 import { useController, type FieldValues } from "react-hook-form";
 import { TextBlock } from "./TextBlock";
+import { useTranslation } from "react-i18next";
 
 export { Form } from "./Form";
 
@@ -11,6 +12,8 @@ const RhfTextField = (props: Form.FieldOf<"text">) => {
     field: { value, onChange, onBlur, ref },
     fieldState: { invalid, error },
   } = useController<FieldValues>({ name: props.name });
+  const { t } = useTranslation();
+
   return (
     <TextField
       {...props}
@@ -19,7 +22,7 @@ const RhfTextField = (props: Form.FieldOf<"text">) => {
       onBlur={onBlur}
       inputRef={ref}
       isInvalid={invalid}
-      errorMessage={error?.message}
+      errorMessage={t(error?.message as never)}
     />
   );
 };
@@ -29,6 +32,8 @@ const RhfTextarea = (props: Form.FieldOf<"textarea">) => {
     field: { value, onChange, onBlur, ref },
     fieldState: { invalid, error },
   } = useController<FieldValues>({ name: props.name });
+  const { t } = useTranslation();
+
   return (
     <Textarea
       {...props}
@@ -37,7 +42,7 @@ const RhfTextarea = (props: Form.FieldOf<"textarea">) => {
       onBlur={onBlur}
       inputRef={ref}
       isInvalid={invalid}
-      errorMessage={error?.message}
+      errorMessage={t(error?.message as never)}
     />
   );
 };

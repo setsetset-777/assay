@@ -15,20 +15,22 @@ import {
   type Textblock as TextblockType,
 } from "./fields/textblock";
 
-export const errors = {
-  required: "Required",
-};
-
 export const fieldValueSchemas = {
   [textType]: (field: Form.FieldOf<typeof textType>) => {
     if (field.required === true) {
-      return z.string(errors.required).trim().min(1, errors.required);
+      return z
+        .string("form.errors.required")
+        .trim()
+        .min(1, "form.errors.required");
     }
     return z.string().optional();
   },
   [textareaType]: (field: Form.FieldOf<typeof textareaType>) => {
     if (field.required === true) {
-      return z.string(errors.required).trim().min(1, errors.required);
+      return z
+        .string("form.errors.required")
+        .trim()
+        .min(1, "form.errors.required");
     }
     return z.string().optional();
   },
