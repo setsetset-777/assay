@@ -8,6 +8,8 @@
   min-height: 100%;
   box-sizing: border-box;
   gap: var(--layout-gap);
+  padding: var(--layout-padding-top) var(--layout-padding-x)
+    var(--layout-padding-bottom);
 
   &__header {
     grid-column: 1 / 1;

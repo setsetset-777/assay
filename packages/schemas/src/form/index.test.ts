@@ -1,5 +1,10 @@
 import { describe, expect, it } from "vitest";
-import { buildValuesSchema, fieldSchema, formSchema, errors } from ".";
+import {
+  buildValuesSchema,
+  fieldSchema,
+  formSchema,
+  buildDefaultValues,
+} from ".";
 
 const rawForm = (overrides: Record<string, unknown> = {}) => ({
   id: "f1",
@@ -101,6 +106,15 @@ describe("formSchema: step i18n", () => {
 
   it("rejects unknown keys", () => {
     expect(formSchema.safeParse(withI18n({ foo: "bar" })).success).toBe(false);
+  });
+});
+
+describe("formSchema: success i18n", () => {
+  it("accepts body override", () => {
+    const result = formSchema.safeParse(
+      rawForm({ success: { i18n: { body: "This is a success" } } }),
+    );
+    expect(result.success).toBe(true);
   });
 });
 
@@ -261,8 +275,8 @@ describe("buildValuesSchema", () => {
       it("uses the required error message for empty and missing values", () => {
         const missing = build(true).safeParse({});
         const empty = build(true).safeParse({ a: "" });
-        expect(missing.error?.issues[0]?.message).toBe(errors.required);
-        expect(empty.error?.issues[0]?.message).toBe(errors.required);
+        expect(missing.error?.issues[0]?.message).toBe("form.errors.required");
+        expect(empty.error?.issues[0]?.message).toBe("form.errors.required");
       });
 
       it.each([undefined, false])("%s accepts missing and empty", (flag) => {
@@ -305,8 +319,8 @@ describe("buildValuesSchema", () => {
       it("uses the required error message for empty and missing values", () => {
         const missing = build(true).safeParse({});
         const empty = build(true).safeParse({ a: "" });
-        expect(missing.error?.issues[0]?.message).toBe(errors.required);
-        expect(empty.error?.issues[0]?.message).toBe(errors.required);
+        expect(missing.error?.issues[0]?.message).toBe("form.errors.required");
+        expect(empty.error?.issues[0]?.message).toBe("form.errors.required");
       });
 
       it.each([undefined, false])("%s accepts missing and empty", (flag) => {
@@ -354,5 +368,49 @@ describe("buildValuesSchema", () => {
 
     expect(Object.keys(schema.shape)).toEqual([]);
     expect(schema.safeParse({}).success).toBe(true);
+  });
+});
+
+describe("defaultValues", () => {
+  it("return fields' defined defaultValues", () => {
+    const values = buildDefaultValues(
+      parsedForm({
+        steps: [
+          {
+            title: "S1",
+            fields: [
+              {
+                name: "f1",
+                type: "text",
+                defaultValue: "foo",
+              },
+              {
+                name: "f2",
+                type: "text",
+              },
+            ],
+          },
+          {
+            title: "S2",
+            fields: [
+              {
+                name: "f3",
+                type: "textarea",
+                defaultValue: "bar",
+              },
+              {
+                name: "f4",
+                type: "textarea",
+              },
+            ],
+          },
+        ],
+      }),
+    );
+
+    expect(values).toEqual({
+      f1: "foo",
+      f3: "bar",
+    });
   });
 });

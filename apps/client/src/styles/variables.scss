@@ -132,8 +132,9 @@
   --outline-focus: 1px solid var(--color-blue-500);
   --layout-max-width: #{pxToRem(1200)};
   --layout-padding-top: var(--space-120);
+  --layout-padding-x: var(--space-48);
+  --layout-padding-bottom: var(--space-48);
   --layout-gap: var(--space-24);
   --form-max-width: #{pxToRem(600)};
-  --footer-padding-bottom: var(--space-24);
   --icon-size-m: var(--space-24);
 }

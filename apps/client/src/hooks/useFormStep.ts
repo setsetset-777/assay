@@ -6,7 +6,7 @@ const stepRoute = getRouteApi("/form/$formId/step/$stepId");
 
 export function useFormStep() {
   const { formId, stepId } = useParams({ strict: false });
-  const { steps } = formRoute.useLoaderData();
+  const { steps, version } = formRoute.useLoaderData();
   const { isSuccess } = stepRoute.useLoaderData();
 
   if (!formId) {
@@ -17,6 +17,7 @@ export function useFormStep() {
     formId,
     stepId,
     steps,
+    version,
     ...deriveFromStepId({
       isSuccess,
       steps,

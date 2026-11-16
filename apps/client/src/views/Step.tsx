@@ -14,6 +14,7 @@ import { toast } from "@/components/Toaster";
 
 import "./Step.scss";
 import { submit } from "@/lib/form/submission";
+import { clearStorage } from "@/hooks/usePersistedForm";
 
 export function Step() {
   const {
@@ -21,6 +22,7 @@ export function Step() {
     step,
     stepIndex,
     formId,
+    version,
     nextStepId,
     previousStepId,
     isLast,
@@ -51,12 +53,14 @@ export function Step() {
 
   const onSave: SubmitHandler<FormType.Values> = async (data) => {
     if (!isLast) return;
-    // Submit
+
     try {
       await submit(formId, data);
 
+      clearStorage(formId, version);
       goTo("success");
     } catch (e) {
+      console.error(e);
       const error = e as Error;
       const code = error.message as keyof typeof fr.translation.form.errors;
 

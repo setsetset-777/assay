@@ -1,5 +1,6 @@
 form:
   id: projet-de-site-web
+  version: v1
   locales:
     supported:
       - fr
@@ -36,6 +37,7 @@ form:
           placeholder: Enter client name
           description: Lorem Ipsum
           label: Name
+          defaultValue: Hi
         - name: description
           label: Description
           type: textarea

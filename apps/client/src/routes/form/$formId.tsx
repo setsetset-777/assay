@@ -1,11 +1,17 @@
 import { createFileRoute, notFound, Outlet } from "@tanstack/react-router";
 import { fetchForm } from "@/api";
-import { FormProvider, useForm } from "react-hook-form";
+import { FormProvider } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
-import { formSchema, buildValuesSchema, type Form } from "@app/schemas";
+import {
+  formSchema,
+  buildValuesSchema,
+  type Form,
+  buildDefaultValues,
+} from "@app/schemas";
 import { useMemo } from "react";
 import { FormLayout } from "@/layouts/FormLayout";
 import { initI18n } from "@/i18n";
+import { usePersistedForm } from "@/hooks/usePersistedForm";
 
 export const Route = createFileRoute("/form/$formId")({
   beforeLoad: async ({ params: { formId } }): Promise<{ form: Form.Form }> => {
@@ -31,8 +37,11 @@ export const Route = createFileRoute("/form/$formId")({
       form,
     };
   },
-  loader: async ({ context }): Promise<Form.Form> => {
-    return context.form;
+  loader: async ({ params: { formId }, context }): Promise<Form.Form> => {
+    return {
+      ...context.form,
+      id: formId,
+    };
   },
   component: PageComponent,
   notFoundComponent: () => {
@@ -44,9 +53,15 @@ function PageComponent() {
   const form = Route.useLoaderData();
 
   const schema = useMemo(() => buildValuesSchema(form), [form]);
+  const defaultValues = useMemo(() => buildDefaultValues(form), [form]);
 
-  const methods = useForm({
+  const methods = usePersistedForm({
+    formId: form.id,
+    version: form.version,
     resolver: zodResolver(schema),
+    defaultValues: {
+      ...defaultValues,
+    },
   });
 
   const { title, editor, time } = form;

@@ -62,6 +62,7 @@ export const stepsSchema = z.array(stepSchema);
 export const formSchema = z
   .object({
     id: z.string(),
+    version: z.string(),
     locales: z
       .object({
         supported: z.array(z.enum(LOCALES)).min(1),
@@ -74,9 +75,11 @@ export const formSchema = z
     title: z.string(),
     editor: z.string().optional(),
     time: z.string().optional(),
-    success: z.object({
-      i18n: i18nSchema(["body"]),
-    }),
+    success: z
+      .object({
+        i18n: i18nSchema(["body"]),
+      })
+      .optional(),
     steps: stepsSchema,
   })
   .transform((form) => {
@@ -140,6 +143,20 @@ export const buildValuesSchema = (form: Form.Form) => {
   }
 
   return z.object(shape);
+};
+
+export const buildDefaultValues = (form: Form.Form) => {
+  const values: Partial<Form.Values> = {};
+
+  for (const step of form.steps) {
+    for (const field of step.fields) {
+      if ("defaultValue" in field) {
+        values[field.name] = field.defaultValue;
+      }
+    }
+  }
+
+  return values;
 };
 
 export namespace Form {

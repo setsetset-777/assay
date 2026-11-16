@@ -7,69 +7,93 @@ import {
 } from "react-aria-components/TextField";
 import { Label, FieldError, Description } from "./Form";
 import "./TextField.scss";
-import type React from "react";
+import {
+  useController,
+  useFormContext,
+  type FieldPath,
+  type FieldValues,
+} from "react-hook-form";
 
 export interface TextFieldProps<
-  T = HTMLInputElement,
-> extends AriaTextFieldProps {
+  T extends FieldValues = FieldValues,
+> extends Omit<
+  AriaTextFieldProps,
+  "name" | "value" | "defaultValue" | "isInvalid"
+> {
+  name: FieldPath<T>;
   label?: string;
   description?: string;
   required?: boolean;
   errorMessage?: string | ((validation: ValidationResult) => string);
   placeholder?: string;
-  inputRef?: React.Ref<T>;
 }
 
-export function TextField({
+export function TextField<T extends FieldValues = FieldValues>({
+  name,
   label,
   description,
   errorMessage,
   placeholder,
-  inputRef,
   required,
   ...props
-}: TextFieldProps) {
+}: TextFieldProps<T>) {
+  const { control } = useFormContext<T>();
+  const { field, fieldState } = useController({ name, control });
+
   return (
     <AriaTextField
       {...props}
+      name={name}
+      value={field.value ?? ""}
+      isInvalid={fieldState.invalid}
       isRequired={required}
+      onChange={field.onChange}
+      onBlur={field.onBlur}
       className="field field--text"
     >
       {label && <Label>{label}</Label>}
       {description && <Description>{description}</Description>}
       <AriaInput
-        ref={inputRef}
+        ref={field.ref}
         className="input input--text"
         placeholder={placeholder}
       />
-      <FieldError>{errorMessage}</FieldError>
+      <FieldError>{errorMessage ?? fieldState.error?.message}</FieldError>
     </AriaTextField>
   );
 }
 
-export function Textarea({
+export function Textarea<T extends FieldValues = FieldValues>({
+  name,
   label,
   description,
   errorMessage,
   placeholder,
-  inputRef,
   required,
   ...props
-}: TextFieldProps<HTMLTextAreaElement>) {
+}: TextFieldProps<T>) {
+  const { control } = useFormContext<T>();
+  const { field, fieldState } = useController({ name, control });
+
   return (
     <AriaTextField
       {...props}
+      name={name}
+      value={field.value ?? ""}
+      isInvalid={fieldState.invalid}
       isRequired={required}
+      onChange={field.onChange}
+      onBlur={field.onBlur}
       className="field field--textarea"
     >
       <Label>{label}</Label>
       {description && <Description>{description}</Description>}
       <AriaTextArea
-        ref={inputRef}
+        ref={field.ref}
         className="input input--textarea"
         placeholder={placeholder}
       />
-      <FieldError>{errorMessage}</FieldError>
+      <FieldError>{errorMessage ?? fieldState.error?.message}</FieldError>
     </AriaTextField>
   );
 }
