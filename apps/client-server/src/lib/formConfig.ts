@@ -3,9 +3,9 @@ import path from "path";
 import url from "url";
 import { readFile } from "fs/promises";
 import { Form } from "@app/schemas";
+import { dirname } from "./dirname";
 
-const __filename = url.fileURLToPath(import.meta.url);
-const __dirname = path.dirname(__filename);
+const __dirname = dirname(import.meta.url);
 
 const dataDir =
   process.env.NODE_ENV === "production" ? "../../data" : "../../../../data";
