@@ -56,10 +56,7 @@ export interface FileRoutesById {
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
   fullPaths:
-    | '/'
-    | '/form/$formId'
-    | '/form/$formId/'
-    | '/form/$formId/step/$stepId'
+    '/' | '/form/$formId' | '/form/$formId/' | '/form/$formId/step/$stepId'
   fileRoutesByTo: FileRoutesByTo
   to: '/' | '/form/$formId' | '/form/$formId/step/$stepId'
   id:

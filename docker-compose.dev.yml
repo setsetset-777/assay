@@ -1,16 +1,16 @@
 services:
-  client:
+  client-front:
     image: node:22-alpine
-    container_name: assay-client
+    container_name: assay-client-front
     working_dir: /workspace
     environment:
       NODE_ENV: development
-      API_URL: "http://server:${SERVER_PORT:-3000}"
+      API_URL: "http://client-server:${SERVER_PORT:-3000}"
 
     command: sh -c "
       npm i -g pnpm &&
       pnpm install &&
-      pnpm --filter client dev --port ${CLIENT_PORT}"
+      pnpm --filter @app/client-front dev --port ${CLIENT_PORT}"
 
     env_file: ".env"
 
@@ -25,9 +25,9 @@ services:
     networks:
       - assay
 
-  server:
+  client-server:
     image: node:22-alpine
-    container_name: assay-server
+    container_name: assay-client-server
     working_dir: /workspace
     environment:
       NODE_ENV: development
@@ -35,7 +35,7 @@ services:
     command: sh -c "
       npm i -g pnpm &&
       pnpm install &&
-      pnpm --filter server dev"
+      pnpm --filter @app/client-server dev"
 
     env_file: ".env"
 
