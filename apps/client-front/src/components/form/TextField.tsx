@@ -13,6 +13,7 @@ import {
   type FieldPath,
   type FieldValues,
 } from "react-hook-form";
+import { useTranslation } from "react-i18next";
 
 export interface TextFieldProps<
   T extends FieldValues = FieldValues,
@@ -39,6 +40,7 @@ export function TextField<T extends FieldValues = FieldValues>({
 }: TextFieldProps<T>) {
   const { control } = useFormContext<T>();
   const { field, fieldState } = useController({ name, control });
+  const { t } = useTranslation();
 
   return (
     <AriaTextField
@@ -58,7 +60,7 @@ export function TextField<T extends FieldValues = FieldValues>({
         className="input input--text"
         placeholder={placeholder}
       />
-      <FieldError>{errorMessage ?? fieldState.error?.message}</FieldError>
+      <FieldError>{t(fieldState.error?.message as never)}</FieldError>
     </AriaTextField>
   );
 }
