@@ -1,11 +1,11 @@
 {
-  "name": "@app/client-server",
+  "name": "client-server",
   "version": "1.0.0",
   "description": "",
   "type": "module",
   "main": "src/index.js",
   "scripts": {
-    "dev": "tsx --watch src/index.ts --port ${SERVER_PORT}",
+    "dev": "tsx --watch src/index.ts --port ${CLIENT_SERVER_PORT}",
     "build": "tsc",
     "start": "node dist/index.js",
     "ckeck": "tsx --noEmit"
@@ -18,7 +18,8 @@
   "license": "ISC",
   "packageManager": "pnpm@10.26.2",
   "dependencies": {
-    "@app/schemas": "workspace:*",
+    "@packages/lib": "workspace:*",
+    "@packages/schemas": "workspace:*",
     "express": "^5.2.1",
     "js-yaml": "^4.1.1",
     "nodemailer": "^10.2.1",

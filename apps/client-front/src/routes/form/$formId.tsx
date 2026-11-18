@@ -7,7 +7,7 @@ import {
   buildValuesSchema,
   type Form,
   buildDefaultValues,
-} from "@app/schemas";
+} from "@packages/schemas";
 import { useMemo } from "react";
 import { FormLayout } from "@/layouts/FormLayout";
 import { initI18n } from "@/i18n";

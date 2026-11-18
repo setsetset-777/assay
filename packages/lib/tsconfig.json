@@ -1,0 +1,4 @@
+{
+  "extends": "../../tsconfig.package.json",
+  "include": ["src", "../../apps/client-server/src/lib/validator.ts"],
+}

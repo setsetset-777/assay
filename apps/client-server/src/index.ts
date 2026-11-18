@@ -3,11 +3,11 @@ import path from "path";
 import { router as apiRouter } from "@/routers/api";
 import { router as robotsRouter } from "@/routers/robots";
 import { router as appRouter } from "@/routers/app";
-import { dirname } from "@/lib/dirname";
+import { dirname } from "@packages/lib";
 import { errorHandler } from "@/routers/errorHandler";
 
 const __dirname = dirname(import.meta.url);
-const port = process.env.SERVER_PORT ?? 3000;
+const port = process.env.CLIENT_SERVER_PORT ?? 3000;
 
 const app = express();
 

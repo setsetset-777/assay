@@ -1,4 +1,4 @@
-import { dirname } from "@/lib/dirname";
+import { dirname } from "@packages/lib";
 import { Router } from "express";
 import path from "path";
 

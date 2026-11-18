@@ -1,4 +1,4 @@
-import type { Form } from "@app/schemas";
+import type { Form } from "@packages/schemas";
 import { postSubmit } from "@/api";
 import fr from "@/i18n/locales/fr";
 

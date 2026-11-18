@@ -1,0 +1,26 @@
+{
+  "name": "admin-server",
+  "version": "1.0.0",
+  "description": "",
+  "main": "index.js",
+  "scripts": {
+    "dev": "tsx --watch src/index.ts --port ${ADMIN_SERVER_PORT}",
+    "build": "tsc",
+    "start": "node dist/index.js",
+    "ckeck": "tsx --noEmit"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "module",
+  "dependencies": {
+    "@packages/lib": "workspace:*",
+    "express": "^5.3.0"
+  },
+  "devDependencies": {
+    "@types/express": "^5.0.6",
+    "add": "^2.0.9",
+    "tsx": "^4.23.15",
+    "typescript": "^7.0.2"
+  }
+}

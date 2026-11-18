@@ -1,18 +1,10 @@
 {
+  "extends": "../../tsconfig.server.json",
   "compilerOptions": {
-    "esModuleInterop": true,
-    "allowSyntheticDefaultImports": true,
-    "moduleResolution": "Bundler",
-    "module": "EsNext",
-    "strict": true,
-    "skipLibCheck": true,
-    "outDir": "dist",
     "rootDir": ".",
     "baseUrl": ".",
-    "paths": {
-      "@/*": ["./src/*"],
-    },
+    "outDir": "dist",
   },
-  "include": ["**/*.ts"],
+  "include": ["src/**/*.ts"],
   "exclude": ["node_modules", "dist"],
 }

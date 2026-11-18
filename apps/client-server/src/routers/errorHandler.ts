@@ -1,4 +1,4 @@
-import { HttpError } from "@/lib/HttpError";
+import { HttpError } from "@packages/lib";
 import { ErrorRequestHandler } from "express";
 
 /**

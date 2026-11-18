@@ -6,7 +6,7 @@
   "scripts": {
     "compose:dev": "docker compose -f docker-compose.dev.yml",
     "compose:up": "pnpm compose:dev up --build",
-    "compose:down": "compose:dev down",
+    "compose:down": "pnpm compose:dev down",
     "dev": "pnpm -r --parallel dev",
     "test": "pnpm -r --parallel test",
     "check": "pnpm -r --parallel check"

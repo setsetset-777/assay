@@ -1,7 +1,6 @@
-import { loadFormConfig } from "@/lib/formConfig";
-import { HttpError } from "@/lib/HttpError";
-import { mail } from "@/lib/mail";
 import { validateFormData } from "@/lib/validator";
+import { loadFormConfig } from "@/lib/formConfig";
+import { HttpError, mail } from "@packages/lib";
 import { Router } from "express";
 
 export const router = Router();

@@ -4,7 +4,7 @@ import {
   type SubmitErrorHandler,
   type SubmitHandler,
 } from "react-hook-form";
-import type { Form as FormType } from "@app/schemas";
+import type { Form as FormType } from "@packages/schemas";
 import { FieldRenderer, Form } from "@/components/form";
 import { Button } from "@/components/Button";
 import { useFormStep } from "@/hooks/useFormStep";

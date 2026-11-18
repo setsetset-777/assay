@@ -1,5 +1,5 @@
 import { type ComponentType } from "react";
-import type { Form } from "@app/schemas";
+import type { Form } from "@packages/schemas";
 import { TextField, Textarea } from "./TextField";
 import { useController, type FieldValues } from "react-hook-form";
 import { TextBlock } from "./TextBlock";

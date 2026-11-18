@@ -1,26 +1,51 @@
 services:
+  admin-server:
+    image: node:22-alpine
+    container_name: assay-admin-server
+    working_dir: /workspace
+    environment:
+      NODE_ENV: development
+
+    command: sh -c "
+      npm i -g pnpm &&
+      pnpm install &&
+      pnpm --filter admin-server dev"
+
+    env_file: ".env"
+
+    volumes:
+      - ./:/workspace
+      - admin_server_node_modules:/workspace/node_modules
+      - pnpm_store:/pnpm-store
+
+    ports:
+      - "${ADMIN_SERVER_PORT:-4001}:${ADMIN_SERVER_PORT:-4001}"
+
+    networks:
+      - assay
+
   client-front:
     image: node:22-alpine
     container_name: assay-client-front
     working_dir: /workspace
     environment:
       NODE_ENV: development
-      API_URL: "http://client-server:${SERVER_PORT:-3000}"
+      API_URL: "http://client-server:${CLIENT_SERVER_PORT:-3000}"
 
     command: sh -c "
       npm i -g pnpm &&
       pnpm install &&
-      pnpm --filter @app/client-front dev --port ${CLIENT_PORT}"
+      pnpm --filter client-front dev --port ${CLIENT_FRONT_PORT}"
 
     env_file: ".env"
 
     volumes:
       - ./:/workspace
-      - client_node_modules:/workspace/node_modules
+      - client_front_node_modules:/workspace/node_modules
       - pnpm_store:/pnpm-store
 
     ports:
-      - "${CLIENT_PORT:-5173}:${CLIENT_PORT:-5173}"
+      - "${CLIENT_FRONT_PORT:-3000}:${CLIENT_FRONT_PORT:-3000}"
 
     networks:
       - assay
@@ -35,24 +60,25 @@ services:
     command: sh -c "
       npm i -g pnpm &&
       pnpm install &&
-      pnpm --filter @app/client-server dev"
+      pnpm --filter client-server dev"
 
     env_file: ".env"
 
     volumes:
       - ./:/workspace
-      - server_node_modules:/workspace/node_modules
+      - client_server_node_modules:/workspace/node_modules
       - pnpm_store:/pnpm-store
 
     ports:
-      - "${SERVER_PORT:-3000}:${SERVER_PORT:-3000}"
+      - "${CLIENT_SERVER_PORT:-3001}:${CLIENT_SERVER_PORT:-3001}"
 
     networks:
       - assay
 
 volumes:
-  client_node_modules:
-  server_node_modules:
+  admin_server_node_modules:
+  client_front_node_modules:
+  client_server_node_modules:
   pnpm_store:
 
 networks:

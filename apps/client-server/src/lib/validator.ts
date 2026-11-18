@@ -1,5 +1,5 @@
-import { buildValuesSchema, formSchema } from "@app/schemas";
-import { loadFormConfig } from "./formConfig";
+import { buildValuesSchema, formSchema } from "@packages/schemas";
+import { loadFormConfig } from "@/lib/formConfig";
 
 const cache = new Map<string, ReturnType<typeof buildValuesSchema>>();
 

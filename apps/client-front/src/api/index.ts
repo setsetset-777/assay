@@ -1,4 +1,4 @@
-import type { Form } from "@app/schemas";
+import type { Form } from "@packages/schemas";
 
 export function fetchAPI(path: string) {
   return fetch(`/api/${path}`);
