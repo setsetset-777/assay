@@ -8,7 +8,7 @@ const __filename = url.fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
 
 const dataDir =
-  process.env.NODE_ENV === "production" ? "../../data" : "../../../data";
+  process.env.NODE_ENV === "production" ? "../../data" : "../../../../data";
 
 const cache = new Map<string, Form.Form>();
 

@@ -1,10 +1,10 @@
 import express, { type ErrorRequestHandler } from "express";
 import path from "path";
 import url from "url";
-import { HttpError } from "./lib/HttpError.js";
-import { mail } from "./lib/mail.js";
-import { validateFormData } from "./lib/validator";
-import { loadFormConfig } from "./lib/formConfig.js";
+import { HttpError } from "@/lib/HttpError.js";
+import { mail } from "@/lib/mail.js";
+import { validateFormData } from "@/lib/validator";
+import { loadFormConfig } from "@/lib/formConfig.js";
 
 const __filename = url.fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
