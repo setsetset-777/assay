@@ -6,6 +6,8 @@ import { router as appRouter } from "@/routers/app";
 import { dirname } from "@packages/lib";
 import { errorHandler } from "@/routers/errorHandler";
 
+import { init as initDb } from "@packages/db";
+
 const __dirname = dirname(import.meta.url);
 const port = process.env.ADMIN_SERVER_PORT ?? 3000;
 

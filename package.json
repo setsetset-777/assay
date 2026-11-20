@@ -9,7 +9,8 @@
     "compose:down": "pnpm compose:dev down",
     "dev": "pnpm -r --parallel dev",
     "test": "pnpm -r --parallel test",
-    "check": "pnpm -r --parallel check"
+    "check": "pnpm -r --parallel check",
+    "db:migrate": "pnpm --filter @pacakges/db migrate"
   },
   "keywords": [],
   "author": "",
