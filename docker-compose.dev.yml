@@ -22,7 +22,6 @@ services:
         condition: service_completed_successfully
     command: sh -c "
       npm i -g pnpm &&
-      pnpm install &&
       pnpm --filter admin-front dev --port ${ADMIN_FRONT_PORT}"
 
     env_file: ".env"
@@ -50,7 +49,6 @@ services:
       DB_URL: postgres://${DB_MIGRATOR_USER}:${DB_MIGRATOR_PASS}@postgres:${DB_PORT}/${DB_NAME}
     command: sh -c "
       npm i -g pnpm &&
-      pnpm install &&
       pnpm --filter admin-server dev"
     env_file: ".env"
     volumes:
@@ -75,7 +73,6 @@ services:
         condition: service_completed_successfully
     command: sh -c "
       npm i -g pnpm &&
-      pnpm install &&
       pnpm --filter client-front dev --port ${CLIENT_FRONT_PORT}"
     env_file: ".env"
     volumes:
@@ -98,7 +95,6 @@ services:
         condition: service_completed_successfully
     command: sh -c "
       npm i -g pnpm &&
-      pnpm install &&
       pnpm --filter client-server dev"
     env_file: ".env"
     volumes:
@@ -116,7 +112,6 @@ services:
     working_dir: /workspace
     command: sh -c "
       npm i -g pnpm &&
-      pnpm install &&
       pnpm --filter @packages/db migrate"
     environment:
       DB_USER: ${DB_USER}
@@ -140,10 +135,16 @@ services:
       POSTGRES_USER: ${DB_USER}
       POSTGRES_PASSWORD: ${DB_PASS}
       POSTGRES_DB: ${DB_NAME}
+      # DB_MIGRATOR_USER: ${DB_MIGRATOR_USER}
+      # DB_MIGRATOR_PASS: ${DB_MIGRATOR_PASS}
+      # DB_USER_USER: ${DB_USER_USER}
+      # DB_USER_PASS: ${DB_USER_PASS}
+    env_file: ".env"
     ports:
       - "${DB_PORT:-5432}:5432"
     volumes:
       - postgres_data:/var/lib/postgresql/
+      - ./packages/db/init:/docker-entrypoint-initdb.d:ro
     networks:
       - backend
     healthcheck:
@@ -152,6 +153,29 @@ services:
       timeout: 5s
       retries: 5
       start_period: 30s
+
+  studio:
+    image: node:22-alpine
+    working_dir: /workspace
+    command: sh -c "
+      npm i -g pnpm &&
+      pnpm --filter @packages/db studio --port 4003 --verbose"
+    environment:
+      DB_USER: ${DB_USER}
+      DB_PASS: ${DB_PASS}
+      DB_NAME: ${DB_NAME}
+    ports:
+      - "127.0.0.1:4003:4003"
+    volumes:
+      - ./:/workspace
+      - node_modules:/workspace/node_modules
+    depends_on:
+      postgres:
+        condition: service_healthy
+      install:
+        condition: service_completed_successfully
+    networks:
+      - backend
 
 volumes:
   node_modules:
