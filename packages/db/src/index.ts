@@ -1,3 +1,5 @@
+export { createAuth } from "./auth";
+
 import { drizzle } from "drizzle-orm/node-postgres";
 
 interface InitProps {
@@ -5,5 +7,7 @@ interface InitProps {
 }
 
 export const init = ({ url }: InitProps) => {
-  const db = drizzle(url);
+  return drizzle(url);
 };
+
+export type Database = ReturnType<typeof init>;
