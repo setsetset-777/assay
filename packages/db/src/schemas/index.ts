@@ -1,1 +1,2 @@
-export * from "./auth";
+// Export all tables for drizzle.config
+export * from "./auth/generated";

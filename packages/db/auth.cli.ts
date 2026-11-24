@@ -1,11 +1,11 @@
 // Used to generate better auth related schema for frizzle
-// ❯ pnpm dlx auth@rc generate --config auth.cli.ts --output src/schemas/auth.ts
+// ❯ pnpm dlx auth@rc generate --config auth.cli.ts --output src/schemas/auth/generated.ts
 // See https://better-auth.com/docs/adapters/drizzle
 
-import { init } from "./src";
-import { createAuth } from "./src/auth";
+import { init as initDb } from "./src";
+import { init as initAuth } from "../auth/src";
 
-export const auth = createAuth({
-  db: init({ url: "postgres://unused" }),
+export const auth = initAuth({
+  db: initDb({ url: "postgres://unused" }),
   baseUrl: "localhost",
 });

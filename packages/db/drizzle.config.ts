@@ -1,17 +1,21 @@
 import { defineConfig } from "drizzle-kit";
 
-function required(name: string): string {
+const isGenerate = process.argv.includes("generate");
+
+function env(name: string): string {
   const value = process.env[name];
-  if (!value) throw new Error(`process.env.${name} is required`);
+  if (!value) {
+    if (isGenerate) return "";
+    throw new Error(`process.env.${name} is required`);
+  }
   return value;
 }
 
-const user = required("DB_USER");
-const password = required("DB_PASS");
-const database = required("DB_NAME");
+const user = env("DB_USER");
+const password = env("DB_PASS");
+const database = env("DB_NAME");
 
 export default defineConfig({
-  out: "./drizzle",
   schema: "./src/schemas/index.ts",
   dialect: "postgresql",
   dbCredentials: {

@@ -46,11 +46,13 @@ services:
         condition: service_completed_successfully
     environment:
       NODE_ENV: development
-      DB_URL: postgres://${DB_MIGRATOR_USER}:${DB_MIGRATOR_PASS}@postgres:${DB_PORT}/${DB_NAME}
+      DB_URL: postgres://${DB_USER}:${DB_PASS}@postgres:${DB_PORT}/${DB_NAME}
+      ADMIN_URL: ${ADMIN_URL}
+      ADMIN_SERVER_PORT: ${ADMIN_SERVER_PORT}
+      BETTER_AUTH_URL: http://localhost:${ADMIN_SERVER_PORT}
     command: sh -c "
       npm i -g pnpm &&
       pnpm --filter admin-server dev"
-    env_file: ".env"
     volumes:
       - ./:/workspace
       - node_modules:/workspace/node_modules
@@ -132,7 +134,6 @@ services:
     working_dir: /workspace
     command: sh -c "
       npm i -g pnpm &&
-      pnpm --filter @packages/db generate &&
       pnpm --filter @packages/db migrate"
     environment:
       DB_USER: ${DB_USER}

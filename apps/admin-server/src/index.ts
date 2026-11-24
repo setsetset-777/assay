@@ -6,9 +6,10 @@ import { router as appRouter } from "@/routers/app";
 import { dirname } from "@packages/lib";
 import { errorHandler } from "@/routers/errorHandler";
 
-import { init as initDb, createAuth } from "@packages/db";
+import { init as initDb } from "@packages/db";
+import { init as initAuth, nodeHandler } from "@packages/auth";
 
-const requireEnv = (key: string) => {
+const env = (key: string) => {
   const envVar = process.env[key];
   if (!envVar) {
     throw new Error(`Env variable ${key} is required`);
@@ -25,14 +26,15 @@ if (!process.env.DB_URL) {
   throw new Error("Env variable DB_URL must be defined.");
 }
 
-const db = initDb({ url: requireEnv("DB_URL") });
-const auth = createAuth({
+const db = initDb({ url: env("DB_URL") });
+initAuth({
   db,
-  baseUrl: requireEnv("ADMIN_URL"),
+  baseUrl: env("ADMIN_URL"),
 });
 
 app.use(express.json());
 
+apiRouter.post("/auth/*splat", nodeHandler());
 app.use("/api", apiRouter);
 app.use(robotsRouter);
 app.use(express.static(path.join(__dirname, "public")));
