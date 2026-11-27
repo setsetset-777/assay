@@ -1,5 +1,5 @@
 import react from "@vitejs/plugin-react";
-// import { tanstackRouter } from "@tanstack/router-plugin/vite";
+import { tanstackRouter } from "@tanstack/router-plugin/vite";
 // import svgr from "vite-plugin-svgr";
 import type { UserConfig } from "vite";
 import { fileURLToPath } from "node:url";
@@ -7,10 +7,10 @@ import { fileURLToPath } from "node:url";
 // https://vite.dev/config/
 export default {
   plugins: [
-    // tanstackRouter({
-    //   target: "react",
-    //   autoCodeSplitting: true,
-    // }),
+    tanstackRouter({
+      target: "react",
+      autoCodeSplitting: true,
+    }),
     react(),
     // svgr(),
   ],

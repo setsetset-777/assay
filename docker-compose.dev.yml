@@ -76,7 +76,6 @@ services:
     command: sh -c "
       npm i -g pnpm &&
       pnpm --filter client-front dev --port ${CLIENT_FRONT_PORT}"
-    env_file: ".env"
     volumes:
       - ./:/workspace
       - node_modules:/workspace/node_modules
@@ -92,6 +91,7 @@ services:
     working_dir: /workspace
     environment:
       NODE_ENV: development
+      CLIENT_SERVER_PORT: ${CLIENT_SERVER_PORT:-3001}
     depends_on:
       install:
         condition: service_completed_successfully
