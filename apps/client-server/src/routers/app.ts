@@ -8,5 +8,7 @@ export const router = Router();
 
 // SPA fallback: send index.html for any non-API route (React Router)
 router.get("/{*foo}", (req, res) => {
-  res.sendFile(path.join(__dirname, "..", "public", "index.html"));
+  if (process.env.NODE_ENV !== "development") {
+    res.sendFile(path.join(__dirname, "..", "public", "index.html"));
+  }
 });

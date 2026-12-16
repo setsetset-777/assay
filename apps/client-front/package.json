@@ -10,9 +10,9 @@
     "check": "tsc -b"
   },
   "dependencies": {
-    "@packages/schemas": "workspace:*",
     "@base-ui/react": "^1.9.0",
-    "@hookform/resolvers": "^5.9.1",
+    "@hookform/resolvers": "^7.0.9",
+    "@packages/schemas": "workspace:*",
     "@tanstack/react-query": "^5.95.2",
     "@tanstack/react-router": "^1.168.3",
     "@tanstack/router-plugin": "^1.167.4",

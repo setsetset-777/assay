@@ -1,0 +1,140 @@
+@use "utilities" as *;
+
+:root {
+  /* === Base Colors === */
+
+  /* red */
+  --color-red-100: #fff8f8;
+  --color-red-300: #ffb2b2;
+  --color-red-500: #d40000;
+  --color-red-500-a50: #d4000050;
+
+  /* blue */
+  --color-blue-300: #aab6ff;
+  --color-blue-500: #5e5eff;
+
+  /* gray */
+  --color-gray-00: #ffffff;
+  --color-gray-50: #fdfdfd;
+  --color-gray-100: #f5f4f2;
+  --color-gray-200: #e1e1e1;
+  --color-gray-300: #cccccc;
+  --color-gray-400: #b0b0b0;
+  --color-gray-500: #8a8a8a;
+  --color-gray-600: #606060;
+  --color-gray-700: #423e3e;
+  --color-gray-800: #2b2a2a;
+  --color-gray-900: #181818;
+  --color-gray-1000: #000000;
+
+  /* green */
+  --color-green-500: #69be63;
+
+  /* accent (resolved) */
+  --color-accent-200: var(--color-gray-500);
+  --color-accent-300: var(--color-gray-600);
+  --color-accent-500: var(--color-gray-800);
+
+  /* alpha */
+  --color-gray-1000-a05: #00000005;
+  --color-gray-1000-a25: #00000025;
+  --color-gray-1000-a50: #00000050;
+  --color-blue-500-a50: #5e5eff50;
+
+  /* === Font Tokens === */
+
+  /* font family */
+  --font-family-sans: "DM Sans", sans-serif;
+
+  /* font size */
+  --font-size-s: #{pxToRem(14)};
+  --font-size-m: #{pxToRem(16)};
+  --font-size-l: #{pxToRem(20)};
+  --font-size-xl: #{pxToRem(32)};
+
+  /* font weight */
+  --font-weight-bold: 700;
+  --font-weight-regular: 400;
+  --font-weight-medium: 500;
+  --font-weight-semi: 600;
+
+  /* line height */
+  --font-height-m: 1.3;
+
+  /* === Spacing Tokens === */
+
+  --space-2: #{pxToRem(2)};
+  --space-4: #{pxToRem(4)};
+  --space-6: #{pxToRem(6)};
+  --space-8: #{pxToRem(8)};
+  --space-12: #{pxToRem(12)};
+  --space-16: #{pxToRem(16)};
+  --space-20: #{pxToRem(20)};
+  --space-24: #{pxToRem(24)};
+  --space-32: #{pxToRem(32)};
+  --space-48: #{pxToRem(48)};
+  --space-120: #{pxToRem(120)};
+
+  /* === Radius Tokens === */
+
+  --radius-4: #{pxToRem(4)};
+  --radius-8: #{pxToRem(8)};
+  --radius-12: #{pxToRem(12)};
+
+  /* === Easing Tokens === */
+
+  --ease-time-short: 100ms;
+  --ease-time-medium: 300ms;
+  --ease-time-long: 1000ms;
+  --ease-function: ease-in-out;
+  --ease-function-in: ease-in;
+  --ease-function-out: ease-in;
+
+  /* === Elevation styles === */
+  --elevation-00: var(--color-gray-1000-a05) 0 0 #{pxToRem(4)};
+  --elevation-25: var(--color-gray-1000-a50) 0 #{pxToRem(2)} #{pxToRem(6)};
+  --elevation-50: var(--color-gray-1000-a50) 0 #{pxToRem(2)} #{pxToRem(12)};
+  --elevation-focus-25: var(--color-blue-500-a50) 0 #{pxToRem(2)} #{pxToRem(6)};
+  --elevation-focus-50: var(--color-blue-500-a50) 0 #{pxToRem(2)} #{pxToRem(12)};
+  --elevation-critical-25: var(--color-red-500-a50) 0 #{pxToRem(2)}
+    #{pxToRem(6)};
+
+  /* === Semantic Colors === */
+
+  --color-focus: var(--color-blue-500);
+  --color-font-main: var(--color-gray-1000);
+  --color-font-light: var(--color-gray-00);
+  --color-font-dimmed: var(--color-gray-600);
+  --color-font-placeholder: var(--color-gray-400);
+  --color-font-critical: var(--color-red-500);
+  --color-font-success: var(--color-green-500);
+
+  --color-font-accent: var(--color-accent-500);
+  --color-font-accent-dimmed: var(--color-accent-300);
+
+  --color-surface-light: var(--color-gray-00);
+  --color-surface-light-active: var(--color-gray-50);
+  --color-surface-view: var(--color-gray-100);
+  --color-surface-main: var(--color-gray-1000);
+  --color-surface-critical-light: var(--color-red-100);
+  --color-surface-accent: var(--color-accent-500);
+  --color-surface-accent-active: var(--color-accent-300);
+  --color-surface-success: var(--color-green-500);
+  --color-surface-critical: var(--color-red-500);
+
+  --color-border-dimmed: var(--color-gray-200);
+  --color-border-critical: var(--color-red-300);
+  --color-border-critical-active: var(--color-red-500);
+  --color-border-focus: var(--color-blue-300);
+
+  /* === Semantic variables === */
+
+  --outline-focus: 1px solid var(--color-blue-500);
+  --layout-max-width: #{pxToRem(1200)};
+  --layout-padding-top: var(--space-120);
+  --layout-padding-x: var(--space-48);
+  --layout-padding-bottom: var(--space-48);
+  --layout-gap: var(--space-24);
+  --form-max-width: #{pxToRem(600)};
+  --icon-size-m: var(--space-24);
+}
