@@ -4,7 +4,8 @@ import "@/styles/index.scss";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { RouterProvider } from "@tanstack/react-router";
 import { createRouter } from "@tanstack/react-router";
-import { routeTree } from "./routeTree.gen";
+import { routeTree } from "@/routeTree.gen";
+import "@/i18n";
 
 // Register the router instance for type safety
 declare module "@tanstack/react-router" {
