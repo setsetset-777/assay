@@ -1,13 +1,31 @@
-import { queryOptions } from "@tanstack/react-query";
-import { api } from "@/lib/api";
+import { QueryClient, queryOptions } from "@tanstack/react-query";
+import { get } from "@/lib/api";
 
-export const setupStatusQUery = queryOptions({
+export const setupStatusQuery = queryOptions({
   queryKey: ["setup-status"],
   queryFn: async () => {
-    const res = await api("/setup/status");
-    if (!res.ok) {
-      throw new Error("Failed to laod status");
+    try {
+      return await get("/setup/status");
+    } catch (e) {
+      throw new Error("Failed to laod status", {
+        cause: e,
+      });
     }
-    return res.json();
   },
 });
+
+/**
+ * Check if users table is empty and app needs first user setup
+ * @param pathname
+ * @param queryClient
+ * @returns
+ */
+export const setupGuard = async (queryClient: QueryClient) => {
+  const { needsSetup } = await queryClient.query({
+    ...setupStatusQuery,
+    // returns data from cache immediately, otherwise executes a fetch
+    staleTime: "static",
+  });
+
+  return { needsSetup };
+};

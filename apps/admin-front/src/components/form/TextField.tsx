@@ -45,8 +45,6 @@ export function TextField<T extends FieldValues = FieldValues>({
   } = useController({ name, control });
   const { t } = useTranslation();
 
-  console.log(fieldState.error);
-
   return (
     <AriaTextField
       {...props}

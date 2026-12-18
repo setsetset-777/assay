@@ -20,6 +20,11 @@ const createAuth = ({ db, allowedHosts, baseUrl }: InitAuthProps) => {
     emailAndPassword: {
       enabled: true,
     },
+    advanced: {
+      database: {
+        generateId: "uuid",
+      },
+    },
   });
 };
 

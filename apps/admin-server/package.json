@@ -17,6 +17,7 @@
     "@packages/auth": "workspace:*",
     "@packages/db": "workspace:*",
     "@packages/lib": "workspace:*",
+    "@packages/schemas": "workspace:*",
     "express": "^5.3.0"
   },
   "devDependencies": {

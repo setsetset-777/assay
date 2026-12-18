@@ -10,7 +10,8 @@
     "ckeck": "tsx --noEmit",
     "generate": "drizzle-kit generate",
     "migrate": "drizzle-kit push",
-    "studio": "drizzle-kit studio --host 0.0.0.0"
+    "studio": "drizzle-kit studio --host 0.0.0.0",
+    "auth:generate": "pnpm dlx auth@latest generate --config auth.cli.ts --output src/schemas/auth/generated.ts"
   },
   "keywords": [],
   "author": "",

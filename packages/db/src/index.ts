@@ -1,6 +1,8 @@
 import { drizzle } from "drizzle-orm/node-postgres";
 import relations from "./schemas/relations";
 export { authSchema } from "./schemas/auth";
+export { users } from "./schemas";
+export * from "./schemas/types";
 
 interface InitProps {
   url: string;
