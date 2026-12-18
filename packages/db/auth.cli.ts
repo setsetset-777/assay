@@ -3,7 +3,7 @@
 // See https://better-auth.com/docs/adapters/drizzle
 
 import { init as initDb } from "./src";
-import { init as initAuth } from "../auth/src";
+import { initServer as initAuth } from "../auth/src/server";
 
 export const auth = initAuth({
   db: initDb({ url: "postgres://unused" }),

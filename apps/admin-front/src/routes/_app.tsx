@@ -1,5 +1,6 @@
+import { loginGuard } from "@/lib/auth";
 import { setupGuard } from "@/lib/setup";
-import { createFileRoute, redirect } from "@tanstack/react-router";
+import { Outlet, createFileRoute, redirect } from "@tanstack/react-router";
 
 export const Route = createFileRoute("/_app")({
   beforeLoad: async ({ context }) => {
@@ -8,10 +9,16 @@ export const Route = createFileRoute("/_app")({
     if (needsSetup) {
       throw redirect({ to: "/setup" });
     }
+
+    const { needsLogin } = await loginGuard(context.queryClient);
+
+    if (needsLogin) {
+      throw redirect({ to: "/login" });
+    }
   },
   component: RouteComponent,
 });
 
 function RouteComponent() {
-  return <div>Hello "/_app"!</div>;
+  return <Outlet />;
 }

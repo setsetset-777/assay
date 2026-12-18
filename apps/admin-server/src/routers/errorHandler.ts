@@ -5,6 +5,8 @@ import { ErrorRequestHandler } from "express";
  * Error handling
  */
 export const errorHandler: ErrorRequestHandler = (err, _req, res, _next) => {
+  console.error(err);
+
   if (err instanceof HttpError) {
     return res
       .status(err.status)
@@ -16,6 +18,5 @@ export const errorHandler: ErrorRequestHandler = (err, _req, res, _next) => {
     return res.status(400).json({ error: "Invalid JSON" });
   }
 
-  console.error(err);
   res.status(500).json({ error: "Internal server error" });
 };

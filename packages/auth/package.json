@@ -3,7 +3,14 @@
   "version": "1.0.0",
   "description": "",
   "exports": {
-    ".": "./src/index.ts"
+    "./server": {
+      "default": "./src/server.ts",
+      "types": "./src/server.ts"
+    },
+    "./client": {
+      "default": "./src/client.ts",
+      "types": "./src/client.ts"
+    }
   },
   "scripts": {
     "test": "vitest",

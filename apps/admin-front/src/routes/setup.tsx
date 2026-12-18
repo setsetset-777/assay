@@ -5,7 +5,7 @@ import { zodResolver } from "@hookform/resolvers/zod";
 import { adminSetupSchema, type AdminSetupValues } from "@packages/schemas";
 import { Button } from "@/components/Button";
 import { Form } from "@/components/form";
-import { setup } from "@/lib/api";
+import { signup } from "@/lib/auth";
 import { setupGuard, setupStatusQuery } from "@/lib/setup";
 import { useQueryClient } from "@tanstack/react-query";
 
@@ -29,7 +29,8 @@ function RouteComponent() {
 
   const onSave: SubmitHandler<AdminSetupValues> = async (data) => {
     try {
-      await setup(data);
+      await signup(data);
+
       queryClient.setQueryData(setupStatusQuery.queryKey, {
         needsSetup: false,
       });
@@ -49,7 +50,7 @@ function RouteComponent() {
 
   return (
     <FormProvider {...methods}>
-      <Form onSubmit={onSubmit} className="step">
+      <Form onSubmit={onSubmit}>
         <TextField name="name" label="Name" />
         <TextField name="email" label="E-mail" />
         <TextField name="password" label="Password" type="password" />

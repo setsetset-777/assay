@@ -45,7 +45,3 @@ export const post = async (slug: string, body: unknown) => {
     body: JSON.stringify(body),
   });
 };
-
-export function setup(body: AdminSetupValues) {
-  return post("/setup", body);
-}
