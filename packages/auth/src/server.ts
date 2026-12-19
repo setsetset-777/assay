@@ -16,7 +16,7 @@ const createAuth = ({ db, allowedHosts, baseUrl }: InitAuthProps) => {
     database: drizzleAdapter(db, {
       provider: "pg",
       usePlural: true,
-      schema: authSchema,
+      schemaName: "auth",
     }),
     emailAndPassword: {
       enabled: true,

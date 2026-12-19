@@ -1,10 +1,14 @@
 import * as generated from "./generated";
 
-const { authRelations: relations, ...authTables } = generated;
+const { authRelations: generatedAuthrelations, ...authTables } = generated;
 
 export const schema = {
   ...authTables,
 };
 
 export const authSchema = schema;
-export const authRelations = relations;
+export const authRelations = {
+  ...generatedAuthrelations,
+};
+
+export const users = authTables.users;

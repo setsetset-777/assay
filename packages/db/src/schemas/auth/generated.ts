@@ -1,6 +1,6 @@
 import { defineRelationsPart, sql } from "drizzle-orm";
 import {
-  pgTable,
+  pgSchema,
   text,
   timestamp,
   boolean,
@@ -8,7 +8,9 @@ import {
   index,
 } from "drizzle-orm/pg-core";
 
-export const users = pgTable("users", {
+export const authSchema = pgSchema("auth");
+
+export const users = authSchema.table("users", {
   id: uuid("id")
     .default(sql`pg_catalog.gen_random_uuid()`)
     .primaryKey(),
@@ -23,7 +25,7 @@ export const users = pgTable("users", {
     .notNull(),
 });
 
-export const sessions = pgTable(
+export const sessions = authSchema.table(
   "sessions",
   {
     id: uuid("id")
@@ -44,7 +46,7 @@ export const sessions = pgTable(
   (table) => [index("sessions_userId_idx").on(table.userId)],
 );
 
-export const accounts = pgTable(
+export const accounts = authSchema.table(
   "accounts",
   {
     id: uuid("id")
@@ -70,7 +72,7 @@ export const accounts = pgTable(
   (table) => [index("accounts_userId_idx").on(table.userId)],
 );
 
-export const verifications = pgTable(
+export const verifications = authSchema.table(
   "verifications",
   {
     id: uuid("id")
