@@ -12,14 +12,13 @@ export const sessionQuery = queryOptions({
     const { data } = await authClient.getSession();
     return data;
   },
+  staleTime: "static",
 });
 
 export const loginGuard = async (queryClient: QueryClient) => {
-  const data = await queryClient.query(sessionQuery);
+  const session = await queryClient.query(sessionQuery);
 
-  return {
-    needsLogin: !data,
-  };
+  return session;
 };
 
 export const signin = async (body: AdminLoginValues) => {
@@ -31,7 +30,10 @@ export const signin = async (body: AdminLoginValues) => {
 };
 
 export const signup = async (body: AdminSetupValues) => {
-  const { error } = await authClient.signUp.email(body);
+  const { error } = await authClient.signUp.email({
+    ...body,
+    callbackURL: "/",
+  });
 
   if (error) {
     throw error;

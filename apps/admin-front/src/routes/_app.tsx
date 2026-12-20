@@ -10,11 +10,13 @@ export const Route = createFileRoute("/_app")({
       throw redirect({ to: "/setup" });
     }
 
-    const { needsLogin } = await loginGuard(context.queryClient);
+    const session = await loginGuard(context.queryClient);
 
-    if (needsLogin) {
+    if (!session) {
       throw redirect({ to: "/login" });
     }
+
+    return { user: session.user };
   },
   component: RouteComponent,
 });

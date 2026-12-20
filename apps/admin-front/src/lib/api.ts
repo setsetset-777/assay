@@ -1,4 +1,4 @@
-import type { AdminSetupValues } from "@packages/schemas";
+import type { newFormValues } from "@packages/schemas";
 
 export class ApiError extends Error {
   public status: number;
@@ -15,7 +15,7 @@ export class ApiError extends Error {
   }
 }
 
-export const api = async (slug: string, options?: RequestInit) => {
+export const fetchApi = async (slug: string, options?: RequestInit) => {
   const res = await fetch(`/api${slug}`, {
     credentials: "include",
     ...options,
@@ -36,12 +36,22 @@ export const api = async (slug: string, options?: RequestInit) => {
 };
 
 export const get = async (slug: string) => {
-  return api(slug);
+  return fetchApi(slug);
 };
 
 export const post = async (slug: string, body: unknown) => {
-  return api(slug, {
+  return fetchApi(slug, {
     method: "post",
     body: JSON.stringify(body),
   });
+};
+
+export const api = {
+  newForm: (data: newFormValues): Promise<{ id: string }> => {
+    return post("/form/new", data);
+  },
+
+  getForm: (id: string) => {
+    return get(`/form/${id}`);
+  },
 };

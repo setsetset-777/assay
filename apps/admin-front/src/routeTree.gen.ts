@@ -11,9 +11,11 @@
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as AppRouteImport } from './routes/_app'
 import { Route as ErrorRouteImport } from './routes/error'
-import { Route as LoginRouteImport } from './routes/login'
-import { Route as SetupRouteImport } from './routes/setup'
 import { Route as AppIndexRouteImport } from './routes/_app/index'
+import { Route as AuthLoginRouteImport } from './routes/_auth/login'
+import { Route as AuthSetupRouteImport } from './routes/_auth/setup'
+import { Route as AppFormFormIdRouteImport } from './routes/_app/form/$formId'
+import { Route as AppFormNewRouteImport } from './routes/_app/form/new'
 
 const AppRoute = AppRouteImport.update({
   id: '/_app',
@@ -24,55 +26,80 @@ const ErrorRoute = ErrorRouteImport.update({
   path: '/error',
   getParentRoute: () => rootRouteImport,
 } as any)
-const LoginRoute = LoginRouteImport.update({
-  id: '/login',
-  path: '/login',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const SetupRoute = SetupRouteImport.update({
-  id: '/setup',
-  path: '/setup',
-  getParentRoute: () => rootRouteImport,
-} as any)
 const AppIndexRoute = AppIndexRouteImport.update({
   id: '/',
   path: '/',
+  getParentRoute: () => AppRoute,
+} as any)
+const AuthLoginRoute = AuthLoginRouteImport.update({
+  id: '/_auth/login',
+  path: '/login',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AuthSetupRoute = AuthSetupRouteImport.update({
+  id: '/_auth/setup',
+  path: '/setup',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AppFormFormIdRoute = AppFormFormIdRouteImport.update({
+  id: '/form/$formId',
+  path: '/form/$formId',
+  getParentRoute: () => AppRoute,
+} as any)
+const AppFormNewRoute = AppFormNewRouteImport.update({
+  id: '/form/new',
+  path: '/form/new',
   getParentRoute: () => AppRoute,
 } as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof AppIndexRoute
   '/error': typeof ErrorRoute
-  '/login': typeof LoginRoute
-  '/setup': typeof SetupRoute
+  '/login': typeof AuthLoginRoute
+  '/setup': typeof AuthSetupRoute
+  '/form/$formId': typeof AppFormFormIdRoute
+  '/form/new': typeof AppFormNewRoute
 }
 export interface FileRoutesByTo {
   '/error': typeof ErrorRoute
-  '/login': typeof LoginRoute
-  '/setup': typeof SetupRoute
+  '/login': typeof AuthLoginRoute
+  '/setup': typeof AuthSetupRoute
   '/': typeof AppIndexRoute
+  '/form/$formId': typeof AppFormFormIdRoute
+  '/form/new': typeof AppFormNewRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/_app': typeof AppRouteWithChildren
   '/error': typeof ErrorRoute
-  '/login': typeof LoginRoute
-  '/setup': typeof SetupRoute
+  '/_auth/login': typeof AuthLoginRoute
+  '/_auth/setup': typeof AuthSetupRoute
   '/_app/': typeof AppIndexRoute
+  '/_app/form/$formId': typeof AppFormFormIdRoute
+  '/_app/form/new': typeof AppFormNewRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/' | '/error' | '/login' | '/setup'
+  fullPaths:
+    '/' | '/error' | '/login' | '/setup' | '/form/$formId' | '/form/new'
   fileRoutesByTo: FileRoutesByTo
-  to: '/error' | '/login' | '/setup' | '/'
-  id: '__root__' | '/_app' | '/error' | '/login' | '/setup' | '/_app/'
+  to: '/error' | '/login' | '/setup' | '/' | '/form/$formId' | '/form/new'
+  id:
+    | '__root__'
+    | '/_app'
+    | '/error'
+    | '/_auth/login'
+    | '/_auth/setup'
+    | '/_app/'
+    | '/_app/form/$formId'
+    | '/_app/form/new'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   AppRoute: typeof AppRouteWithChildren
   ErrorRoute: typeof ErrorRoute
-  LoginRoute: typeof LoginRoute
-  SetupRoute: typeof SetupRoute
+  AuthLoginRoute: typeof AuthLoginRoute
+  AuthSetupRoute: typeof AuthSetupRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -91,20 +118,6 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ErrorRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/login': {
-      id: '/login'
-      path: '/login'
-      fullPath: '/login'
-      preLoaderRoute: typeof LoginRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/setup': {
-      id: '/setup'
-      path: '/setup'
-      fullPath: '/setup'
-      preLoaderRoute: typeof SetupRouteImport
-      parentRoute: typeof rootRouteImport
-    }
     '/_app/': {
       id: '/_app/'
       path: '/'
@@ -112,15 +125,47 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AppIndexRouteImport
       parentRoute: typeof AppRoute
     }
+    '/_auth/login': {
+      id: '/_auth/login'
+      path: '/login'
+      fullPath: '/login'
+      preLoaderRoute: typeof AuthLoginRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/_auth/setup': {
+      id: '/_auth/setup'
+      path: '/setup'
+      fullPath: '/setup'
+      preLoaderRoute: typeof AuthSetupRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/_app/form/$formId': {
+      id: '/_app/form/$formId'
+      path: '/form/$formId'
+      fullPath: '/form/$formId'
+      preLoaderRoute: typeof AppFormFormIdRouteImport
+      parentRoute: typeof AppRoute
+    }
+    '/_app/form/new': {
+      id: '/_app/form/new'
+      path: '/form/new'
+      fullPath: '/form/new'
+      preLoaderRoute: typeof AppFormNewRouteImport
+      parentRoute: typeof AppRoute
+    }
   }
 }
 
 interface AppRouteChildren {
   AppIndexRoute: typeof AppIndexRoute
+  AppFormFormIdRoute: typeof AppFormFormIdRoute
+  AppFormNewRoute: typeof AppFormNewRoute
 }
 
 const AppRouteChildren: AppRouteChildren = {
   AppIndexRoute: AppIndexRoute,
+  AppFormFormIdRoute: AppFormFormIdRoute,
+  AppFormNewRoute: AppFormNewRoute,
 }
 
 const AppRouteWithChildren = AppRoute._addFileChildren(AppRouteChildren)
@@ -128,8 +173,8 @@ const AppRouteWithChildren = AppRoute._addFileChildren(AppRouteChildren)
 const rootRouteChildren: RootRouteChildren = {
   AppRoute: AppRouteWithChildren,
   ErrorRoute: ErrorRoute,
-  LoginRoute: LoginRoute,
-  SetupRoute: SetupRoute,
+  AuthLoginRoute: AuthLoginRoute,
+  AuthSetupRoute: AuthSetupRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)

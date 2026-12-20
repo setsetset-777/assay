@@ -1,6 +1,6 @@
 import { defineRelations, sql } from "drizzle-orm";
 import * as p from "drizzle-orm/pg-core";
-import { users } from "./auth";
+import { users } from "../auth";
 
 export const appSchema = p.pgSchema("app");
 
@@ -11,8 +11,15 @@ export const forms = appSchema.table("forms", {
     .uuid()
     .primaryKey()
     .default(sql`uuidv7()`),
-  createdAt: p.date(),
-  updatedAt: p.date(),
+  createdAt: p
+    .timestamp("created_at", { withTimezone: true })
+    .notNull()
+    .defaultNow(),
+  updatedAt: p
+    .timestamp("updated_at", { withTimezone: true })
+    .notNull()
+    .defaultNow()
+    .$onUpdate(() => new Date()),
   name: p.text(),
   authorId: p
     .uuid("author_id")

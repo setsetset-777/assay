@@ -1,7 +1,13 @@
 import { betterAuth } from "better-auth";
 import { drizzleAdapter } from "@better-auth/drizzle-adapter/relations-v2";
-import { type Database, authSchema } from "@packages/db";
-import { toNodeHandler } from "better-auth/node";
+import { type Database, schema } from "@packages/db";
+import {
+  fromNodeHeaders,
+  toNodeHandler as localToNodeHandler,
+} from "better-auth/node";
+import { type IncomingHttpHeaders } from "http";
+
+export { fromNodeHeaders } from "better-auth/node";
 
 export interface InitAuthProps {
   db: Database;
@@ -17,6 +23,7 @@ const createAuth = ({ db, allowedHosts, baseUrl }: InitAuthProps) => {
       provider: "pg",
       usePlural: true,
       schemaName: "auth",
+      schema,
     }),
     emailAndPassword: {
       enabled: true,
@@ -44,4 +51,10 @@ export const getAuth = (): Auth => {
 
 type Auth = ReturnType<typeof createAuth>;
 
-export const nodeHandler = () => toNodeHandler(getAuth());
+export const toNodeHandler = () => localToNodeHandler(getAuth());
+
+export const getSession = (headers: IncomingHttpHeaders) => {
+  return getAuth().api.getSession({
+    headers: fromNodeHeaders(headers),
+  });
+};

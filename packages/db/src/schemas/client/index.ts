@@ -1,6 +1,6 @@
 import { sql } from "drizzle-orm";
 import * as p from "drizzle-orm/pg-core";
-import { versions } from "./app";
+import { versions } from "../app";
 
 export const clientSchema = p.pgSchema("client");
 

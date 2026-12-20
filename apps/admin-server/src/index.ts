@@ -1,11 +1,11 @@
 import express from "express";
 import path from "path";
 import { dirname, env } from "@packages/lib";
-import { initServer as initAuth, nodeHandler } from "@packages/auth/server";
+import { initServer as initAuth, toNodeHandler } from "@packages/auth/server";
 import { router as apiRouter } from "@/routers/api";
 import { router as robotsRouter } from "@/routers/robots";
 import { router as appRouter } from "@/routers/app";
-import { errorHandler } from "@/routers/errorHandler";
+import { errorHandler } from "@/middlewares/errorHandler";
 import { db } from "@/db";
 
 const __dirname = dirname(import.meta.url);
@@ -20,7 +20,7 @@ initAuth({
 
 app.use(express.json());
 
-app.all("/api/auth/*splat", nodeHandler());
+app.all("/api/auth/*splat", toNodeHandler());
 app.use("/api", apiRouter);
 app.use(robotsRouter);
 app.use(express.static(path.join(__dirname, "public")));
