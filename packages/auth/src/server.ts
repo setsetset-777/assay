@@ -1,6 +1,7 @@
 import { betterAuth } from "better-auth";
 import { drizzleAdapter } from "@better-auth/drizzle-adapter/relations-v2";
-import { type Database, schema } from "@packages/db";
+import { type Database } from "@packages/db";
+import * as schema from "@packages/db/schemas";
 import {
   fromNodeHeaders,
   toNodeHandler as localToNodeHandler,

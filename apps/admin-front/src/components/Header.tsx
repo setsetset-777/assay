@@ -5,6 +5,7 @@ import { ButtonLink } from "@/components/ButtonLink";
 import { useTranslation } from "react-i18next";
 import useSession from "@/hooks/useSession";
 import { Avatar } from "@/components/Avatar";
+import { Link } from "@tanstack/react-router";
 
 export function Header() {
   const { t } = useTranslation();
@@ -13,11 +14,13 @@ export function Header() {
   return (
     <header className="header">
       <div>
-        <LogoAssay className="header__logo" />
+        <Link to="/">
+          <LogoAssay className="header__logo" />
+        </Link>
       </div>
       <ul className="header__actions">
         <li>
-          <ButtonLink to="/form/new" label={t("actions.newForm")} />
+          <ButtonLink to="/form/new" label={t("global.actions.newForm")} />
         </li>
         <li>
           <Avatar name={user.name} />

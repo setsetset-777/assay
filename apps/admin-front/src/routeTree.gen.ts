@@ -14,6 +14,7 @@ import { Route as ErrorRouteImport } from './routes/error'
 import { Route as AppIndexRouteImport } from './routes/_app/index'
 import { Route as AuthLoginRouteImport } from './routes/_auth/login'
 import { Route as AuthSetupRouteImport } from './routes/_auth/setup'
+import { Route as AppFormIndexRouteImport } from './routes/_app/form/index'
 import { Route as AppFormFormIdRouteImport } from './routes/_app/form/$formId'
 import { Route as AppFormNewRouteImport } from './routes/_app/form/new'
 
@@ -41,6 +42,11 @@ const AuthSetupRoute = AuthSetupRouteImport.update({
   path: '/setup',
   getParentRoute: () => rootRouteImport,
 } as any)
+const AppFormIndexRoute = AppFormIndexRouteImport.update({
+  id: '/form/',
+  path: '/form/',
+  getParentRoute: () => AppRoute,
+} as any)
 const AppFormFormIdRoute = AppFormFormIdRouteImport.update({
   id: '/form/$formId',
   path: '/form/$formId',
@@ -59,6 +65,7 @@ export interface FileRoutesByFullPath {
   '/setup': typeof AuthSetupRoute
   '/form/$formId': typeof AppFormFormIdRoute
   '/form/new': typeof AppFormNewRoute
+  '/form/': typeof AppFormIndexRoute
 }
 export interface FileRoutesByTo {
   '/error': typeof ErrorRoute
@@ -67,6 +74,7 @@ export interface FileRoutesByTo {
   '/': typeof AppIndexRoute
   '/form/$formId': typeof AppFormFormIdRoute
   '/form/new': typeof AppFormNewRoute
+  '/form': typeof AppFormIndexRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
@@ -77,13 +85,27 @@ export interface FileRoutesById {
   '/_app/': typeof AppIndexRoute
   '/_app/form/$formId': typeof AppFormFormIdRoute
   '/_app/form/new': typeof AppFormNewRoute
+  '/_app/form/': typeof AppFormIndexRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
   fullPaths:
-    '/' | '/error' | '/login' | '/setup' | '/form/$formId' | '/form/new'
+    | '/'
+    | '/error'
+    | '/login'
+    | '/setup'
+    | '/form/$formId'
+    | '/form/new'
+    | '/form/'
   fileRoutesByTo: FileRoutesByTo
-  to: '/error' | '/login' | '/setup' | '/' | '/form/$formId' | '/form/new'
+  to:
+    | '/error'
+    | '/login'
+    | '/setup'
+    | '/'
+    | '/form/$formId'
+    | '/form/new'
+    | '/form'
   id:
     | '__root__'
     | '/_app'
@@ -93,6 +115,7 @@ export interface FileRouteTypes {
     | '/_app/'
     | '/_app/form/$formId'
     | '/_app/form/new'
+    | '/_app/form/'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
@@ -139,6 +162,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AuthSetupRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/_app/form/': {
+      id: '/_app/form/'
+      path: '/form'
+      fullPath: '/form/'
+      preLoaderRoute: typeof AppFormIndexRouteImport
+      parentRoute: typeof AppRoute
+    }
     '/_app/form/$formId': {
       id: '/_app/form/$formId'
       path: '/form/$formId'
@@ -160,12 +190,14 @@ interface AppRouteChildren {
   AppIndexRoute: typeof AppIndexRoute
   AppFormFormIdRoute: typeof AppFormFormIdRoute
   AppFormNewRoute: typeof AppFormNewRoute
+  AppFormIndexRoute: typeof AppFormIndexRoute
 }
 
 const AppRouteChildren: AppRouteChildren = {
   AppIndexRoute: AppIndexRoute,
   AppFormFormIdRoute: AppFormFormIdRoute,
   AppFormNewRoute: AppFormNewRoute,
+  AppFormIndexRoute: AppFormIndexRoute,
 }
 
 const AppRouteWithChildren = AppRoute._addFileChildren(AppRouteChildren)

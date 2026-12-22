@@ -10,14 +10,25 @@ import {
 import { Text, type TextProps } from "react-aria-components/Text";
 import "./Form.scss";
 import clsx from "clsx";
+import type { ReactNode } from "react";
 
-export function Form({ className, ...props }: FormProps) {
+export function Form({
+  className,
+  children,
+  actions,
+  ...props
+}: FormProps & {
+  actions: ReactNode;
+}) {
   return (
     <RACForm
       validationBehavior="aria"
       {...props}
       className={clsx("form", className)}
-    />
+    >
+      {children}
+      {actions && <div className="form__actions">{actions}</div>}
+    </RACForm>
   );
 }
 

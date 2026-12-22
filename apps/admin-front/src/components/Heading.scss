@@ -1,0 +1,20 @@
+.heading {
+  font-weight: var(--font-weight-bold);
+  margin-bottom: var(--space-24);
+
+  &--h1 {
+    font-size: var(--font-size-xl);
+  }
+
+  &--h2 {
+    font-size: var(--font-size-l);
+  }
+
+  &--h3 {
+    font-size: var(--font-size-m);
+  }
+
+  &--h4 {
+    font-size: var(--font-size-s);
+  }
+}

@@ -1,5 +1,10 @@
 export default {
   translation: {
+    global: {
+      actions: {
+        newForm: "Créer formulaire",
+      },
+    },
     form: {
       errors: {
         global: "Une erreur est survenue. Merci de réessayer plus tard.",
@@ -48,8 +53,13 @@ export default {
         },
       },
     },
-    actions: {
-      newForm: "Créer formulaire",
+    page: {
+      newForm: {
+        heading: "Créer un formulaire",
+      },
+      forms: {
+        heading: "Formulaires",
+      },
     },
   },
 };

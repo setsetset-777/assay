@@ -12,6 +12,7 @@
   "dependencies": {
     "@hookform/resolvers": "^7.0.9",
     "@packages/auth": "workspace:*",
+    "@packages/db": "workspace:*",
     "@packages/schemas": "workspace:*",
     "@tanstack/react-query": "^5.108.4",
     "@tanstack/react-router": "^1.170.46",

@@ -1,4 +1,4 @@
-import type { newFormValues } from "@packages/schemas";
+import type { FormInsertValues, FormSelectValues } from "@packages/db/schemas";
 
 export class ApiError extends Error {
   public status: number;
@@ -35,23 +35,30 @@ export const fetchApi = async (slug: string, options?: RequestInit) => {
   return res.json();
 };
 
-export const get = async (slug: string) => {
-  return fetchApi(slug);
-};
+export async function get<T = unknown>(slug: string) {
+  return fetchApi(slug) as T;
+}
 
-export const post = async (slug: string, body: unknown) => {
+export async function post<T = unknown>(slug: string, body: unknown) {
   return fetchApi(slug, {
     method: "post",
     body: JSON.stringify(body),
-  });
-};
+  }) as T;
+}
 
 export const api = {
-  newForm: (data: newFormValues): Promise<{ id: string }> => {
+  newForm: (data: FormInsertValues): Promise<{ id: string }> => {
     return post("/form/new", data);
   },
 
-  getForm: (id: string) => {
-    return get(`/form/${id}`);
+  getForm: async (id: string) => {
+    const { form } = await get<{ form: FormSelectValues }>(`/form/${id}`);
+    return form;
+  },
+
+  // TODO add pagination
+  getForms: async () => {
+    const { forms } = await get<{ forms: Array<FormSelectValues> }>(`/forms`);
+    return forms;
   },
 };

@@ -2,7 +2,7 @@ import { createFileRoute, redirect, useNavigate } from "@tanstack/react-router";
 import { TextField } from "@/components/form/TextField";
 import { FormProvider, useForm, type SubmitHandler } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
-import { adminLoginSchema, type AdminLoginValues } from "@packages/schemas";
+import { adminSchemas, type AdminValues } from "@packages/schemas";
 import { Button } from "@/components/Button";
 import { Form } from "@/components/form";
 import { loginGuard, sessionQuery } from "@/lib/auth";
@@ -30,13 +30,13 @@ export const Route = createFileRoute("/_auth/login")({
 
 function RouteComponent() {
   const methods = useForm({
-    resolver: zodResolver(adminLoginSchema),
+    resolver: zodResolver(adminSchemas.login),
   });
   const navigate = useNavigate();
   const queryClient = useQueryClient();
   const { t } = useTranslation();
 
-  const onSave: SubmitHandler<AdminLoginValues> = async (data) => {
+  const onSave: SubmitHandler<AdminValues.Login> = async (data) => {
     try {
       await signin(data);
 
@@ -57,7 +57,12 @@ function RouteComponent() {
 
   return (
     <FormProvider {...methods}>
-      <Form onSubmit={onSubmit}>
+      <Form
+        onSubmit={onSubmit}
+        actions={
+          <Button type="submit">{t("form.signin.fields.submit")}</Button>
+        }
+      >
         <TextField
           name="email"
           label={t("form.signin.fields.email.label")}
@@ -67,7 +72,6 @@ function RouteComponent() {
           name="password"
           label={t("form.signin.fields.password.label")}
         />
-        <Button type="submit">{t("form.signin.fields.submit")}</Button>
       </Form>
     </FormProvider>
   );

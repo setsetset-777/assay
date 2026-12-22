@@ -1,6 +1,7 @@
 import { Router } from "express";
 import { hasUsers, insertForm, selectFormById } from "@/db";
 import { requireAuth } from "@/middlewares/requireAuth";
+import { selectForms } from "@packages/db/ops";
 
 export const router = Router();
 
@@ -24,5 +25,10 @@ privateRouter.post("/form/new", async (req, res) => {
 
 privateRouter.get("/form/:id", async (req, res) => {
   const form = await selectFormById(req.params.id);
-  res.status(200).json(form);
+  res.status(200).json({ form });
+});
+
+privateRouter.get("/forms", async (req, res) => {
+  const forms = await selectForms();
+  res.status(200).json({ forms });
 });

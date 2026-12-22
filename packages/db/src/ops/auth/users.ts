@@ -1,4 +1,4 @@
-import { db } from "../../db";
+import { db } from "../..";
 
 export const hasUsers = async (): Promise<boolean> => {
   const users = await db.query.users.findMany();

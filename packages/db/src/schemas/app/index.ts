@@ -1,6 +1,8 @@
+import * as z from "zod";
 import { defineRelations, sql } from "drizzle-orm";
 import * as p from "drizzle-orm/pg-core";
 import { users } from "../auth";
+import { createSelectSchema, createInsertSchema } from "drizzle-orm/zod";
 
 export const appSchema = p.pgSchema("app");
 
@@ -26,6 +28,18 @@ export const forms = appSchema.table("forms", {
     .references(() => users.id, { onDelete: "restrict" })
     .notNull(),
 });
+
+export const formSelectSchema = createSelectSchema(forms);
+export type FormSelectValues = z.infer<typeof formSelectSchema>;
+export const formInsertSchema = createInsertSchema(forms, {
+  name: z.string("form.errors.required").trim().min(1, "form.errors.required"),
+}).omit({
+  id: true,
+  createdAt: true,
+  updatedAt: true,
+  authorId: true,
+});
+export type FormInsertValues = z.infer<typeof formInsertSchema>;
 
 export const versions = appSchema.table("versions", {
   id: p

@@ -2,7 +2,7 @@ import { createFileRoute, redirect, useNavigate } from "@tanstack/react-router";
 import { TextField } from "@/components/form/TextField";
 import { FormProvider, useForm, type SubmitHandler } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
-import { adminSetupSchema, type AdminSetupValues } from "@packages/schemas";
+import { adminSchemas, type AdminValues } from "@packages/schemas";
 import { Button } from "@/components/Button";
 import { Form } from "@/components/form";
 import { signup } from "@/lib/auth";
@@ -23,13 +23,13 @@ export const Route = createFileRoute("/_auth/setup")({
 
 function RouteComponent() {
   const methods = useForm({
-    resolver: zodResolver(adminSetupSchema),
+    resolver: zodResolver(adminSchemas.setup),
   });
   const navigate = useNavigate();
   const queryClient = useQueryClient();
   const { t } = useTranslation();
 
-  const onSave: SubmitHandler<AdminSetupValues> = async (data) => {
+  const onSave: SubmitHandler<AdminValues.Setup> = async (data) => {
     try {
       await signup(data);
 
@@ -52,7 +52,10 @@ function RouteComponent() {
 
   return (
     <FormProvider {...methods}>
-      <Form onSubmit={onSubmit}>
+      <Form
+        onSubmit={onSubmit}
+        actions={<Button type="submit">{t("form.setup.fields.submit")}</Button>}
+      >
         <TextField
           name="name"
           label={t("form.setup.fields.name.label")}
@@ -67,7 +70,6 @@ function RouteComponent() {
           name="password"
           label={t("form.setup.fields.password.label")}
         />
-        <Button type="submit">{t("form.setup.fields.submit")}</Button>
       </Form>
     </FormProvider>
   );
