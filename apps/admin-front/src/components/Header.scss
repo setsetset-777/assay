@@ -1,0 +1,18 @@
+@use "@/styles/utilities" as *;
+
+.header {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+
+  &__logo {
+    position: relative;
+    top: 0.3em;
+  }
+
+  &__actions {
+    display: flex;
+    align-items: baseline;
+    gap: var(--space-16);
+  }
+}

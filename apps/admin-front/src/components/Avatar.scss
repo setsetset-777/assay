@@ -1,0 +1,17 @@
+@use "@/styles/utilities" as *;
+
+.avatar {
+  --size: #{pxToRem(32)};
+
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: var(--size);
+  height: var(--size);
+  border-radius: 9999rem;
+  background: var(--color-blue-300);
+  color: var(--color-blue-500);
+  text-transform: uppercase;
+  font-size: var(--font-size-m);
+  font-weight: var(--font-weight-bold);
+}

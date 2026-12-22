@@ -48,5 +48,8 @@ export default {
         },
       },
     },
+    actions: {
+      newForm: "Créer formulaire",
+    },
   },
 };

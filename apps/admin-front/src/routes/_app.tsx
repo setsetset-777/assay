@@ -16,7 +16,7 @@ export const Route = createFileRoute("/_app")({
       throw redirect({ to: "/login" });
     }
 
-    return { user: session.user };
+    return { session };
   },
   component: RouteComponent,
 });

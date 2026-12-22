@@ -5,21 +5,22 @@
   --surface-color-active: var(--color-accent-300);
   --color: var(--color-font-light);
 
-  padding: var(--space-12) var(--space-24);
+  display: inline-flex;
+  padding: var(--space-8) var(--space-16);
   cursor: pointer;
-  box-shadow: var(--elevation-25);
-  border-radius: var(--radius-8);
-  transition-property: background-color, box-shadow, border-color;
+  border-radius: var(--radius-16);
+  transition-property: background-color, border-color;
   transition-timing-function: var(--ease-function-in);
   transition-duration: var(--ease-time-short);
   background-color: var(--surface-color);
   color: var(--color);
   font-weight: var(--font-weight-medium);
+  text-decoration: none;
+  font-size: var(--font-size-s);
 
   &:hover {
     --surface-color: var(--surface-color-active);
 
-    box-shadow: var(--elevation-00);
     transition-timing-function: var(--ease-function-out);
   }
 
@@ -37,7 +38,6 @@
   &:focus-visible {
     --surface-color: var(--surface-color-active);
 
-    box-shadow: var(--elevation-focus-25);
     outline: var(--outline-focus);
   }
 }
